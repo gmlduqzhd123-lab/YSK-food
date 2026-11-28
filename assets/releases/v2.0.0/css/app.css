@@ -1930,7 +1930,7 @@ html.op-mode #open-op-tool-btn {
 
   /* 바텀시트: 목록 위주 단계와 끌기 손잡이 */
   .panel.mode-tall {
-    height: 80%;
+    height: 68%;
   }
   .panel.dragging {
     transition: none;
@@ -2863,4 +2863,27 @@ body.has-compare-tray .toast {
     min-height: 34px;
     font-size: 12px;
   }
+}
+
+/* 휴대폰: 지도 위 줄을 얇게 (지역 칩·하위 지역 칩·주변 보기) — 지도가 너무 작아지지 않게 */
+@media (max-width: 767px) {
+  .filter-container {
+    padding: 4px 12px;
+  }
+  .filter-container > .filter-group:first-child .filter-btn {
+    min-height: 34px;
+    padding: 5px 12px;
+  }
+  .subregion-bar {
+    padding: 4px 12px;
+  }
+  .subregion-chip {
+    min-height: 30px;
+  }
+}
+.subregion-chip.nearby-chip {
+  border-style: dashed;
+  border-color: #fb923c;
+  color: #c2410c;
+  background: #fff7ed;
 }

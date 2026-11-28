@@ -540,9 +540,35 @@ export class YskFoodApp {
     this.appendNearbyRegionButton(banner);
   }
 
-  /** 시·군·구 하나를 볼 때 '주변 시·군 함께 보기', 주변 묶음을 볼 때 '○○만 보기' 버튼 */
+  /** '주변 함께 보기'(시·군·구 하나) 또는 '○○만 보기'(주변 묶음) 버튼의 목적지와 문구. 없으면 null */
+  getNearbyToggle() {
+    const code = this.state.regionCode;
+    const group = REGION_GROUPS[code];
+    if (group?.dynamic) {
+      const base = this.repository.getRegionMeta(group.baseRegionCode);
+      return { targetCode: group.baseRegionCode, label: `↩ ${base?.shortName || base?.name || '처음 지역'}만 보기` };
+    }
+    if (group || !code || code === 'all') return null;
+    const nearbyCode = registerNearbyRegionGroup(code, this.repository.getRegionsList());
+    if (!nearbyCode) return null;
+    return { targetCode: nearbyCode, label: `🧭 주변 함께 보기 (${REGION_GROUPS[nearbyCode].neighborNames.join('·')})` };
+  }
+
+  async switchToNearbyToggle(targetCode) {
+    this.clearMapBoundsFilter?.();
+    this.state.regionCode = targetCode;
+    this.state.visibleLimit = PAGE_SIZE;
+    this.syncFilterControlsFromState();
+    const loadRes = await this.loadSelectedRegionData(this.state.regionCode);
+    if (loadRes?.stale) return;
+    this.applyFilters(true);
+  }
+
+  /**
+   * 시·군·구 하나를 볼 때 '주변 시·군 함께 보기', 주변 묶음을 볼 때 '○○만 보기' 버튼.
+   * 하위 지역 칩 줄이 보이면 그 줄 맨 앞에 넣고(renderSubregionBar), 아니면 자료 안내 아래 줄에 둔다.
+   */
   appendNearbyRegionButton(banner) {
-    // 안내 한 줄은 접혀 있으므로 버튼은 바로 아래 줄에 따로 둔다
     let bar = document.getElementById('nearby-region-bar');
     if (!bar) {
       bar = document.createElement('div');
@@ -552,36 +578,21 @@ export class YskFoodApp {
     }
     bar.innerHTML = '';
     bar.hidden = true;
-    const code = this.state.regionCode;
-    const group = REGION_GROUPS[code];
-    let targetCode = null;
-    let label = '';
+    const group = REGION_GROUPS[this.state.regionCode];
     if (group?.dynamic) {
       // 공유 링크로 바로 연 경우 지역 목록에 이 묶음을 넣어 선택 상태를 맞춘다
       const sel = document.getElementById('region-select');
-      if (sel && sel.value !== code) this.syncFilterControlsFromState();
-      targetCode = group.baseRegionCode;
-      const base = this.repository.getRegionMeta(targetCode);
-      label = `↩ ${base?.shortName || base?.name || '처음 지역'}만 보기`;
-    } else if (!group && code && code !== 'all') {
-      const nearbyCode = registerNearbyRegionGroup(code, this.repository.getRegionsList());
-      if (!nearbyCode) return;
-      targetCode = nearbyCode;
-      label = `🧭 주변 함께 보기 (${REGION_GROUPS[nearbyCode].neighborNames.join('·')})`;
+      if (sel && sel.value !== this.state.regionCode) this.syncFilterControlsFromState();
     }
-    if (!targetCode) return;
+    const subBar = document.getElementById('subregion-bar');
+    if (subBar && !subBar.hidden && subBar.querySelector('.nearby-chip')) return;
+    const toggle = this.getNearbyToggle();
+    if (!toggle) return;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'link sub nearby-region-btn';
-    btn.textContent = label;
-    btn.addEventListener('click', async () => {
-      this.state.regionCode = targetCode;
-      this.state.visibleLimit = PAGE_SIZE;
-      this.syncFilterControlsFromState();
-      const loadRes = await this.loadSelectedRegionData(this.state.regionCode);
-      if (loadRes?.stale) return;
-      this.applyFilters(true);
-    });
+    btn.textContent = toggle.label;
+    btn.addEventListener('click', () => this.switchToNearbyToggle(toggle.targetCode));
     bar.appendChild(btn);
     bar.hidden = false;
   }
@@ -957,6 +968,25 @@ export class YskFoodApp {
         actions.appendChild(b);
       };
 
+      // 검색어·종류 필터 때문에 0건이면 그것부터 풀 수 있게 (지역을 넓혀도 같은 검색어로는 또 0건일 수 있다)
+      const curQuery = String(this.state.query || '').trim();
+      if (curQuery) {
+        addRecovery(`🔍 검색어 '${curQuery.length > 12 ? `${curQuery.slice(0, 12)}…` : curQuery}' 지우기`, () => {
+          this.state.query = '';
+          const searchInput = document.getElementById('search');
+          if (searchInput) searchInput.value = '';
+          this.state.visibleLimit = PAGE_SIZE;
+          this.applyFilters(false);
+        });
+      }
+      if (this.state.category && this.state.category !== 'all') {
+        addRecovery('🍽️ 식사 종류 필터 풀기', () => {
+          this.state.category = 'all';
+          this.syncFilterControlsFromState();
+          this.renderCategoryButtons?.();
+          this.applyFilters(false);
+        });
+      }
       if (this.state.mapBounds) {
         addRecovery('🗺️ 지도 영역 제한 풀기', () => {
           this.clearMapBoundsFilter();
@@ -983,7 +1013,7 @@ export class YskFoodApp {
       if (!REGION_GROUPS[this.state.regionCode] && this.state.regionCode && this.state.regionCode !== 'all') {
         const nearbyCode = registerNearbyRegionGroup(this.state.regionCode, this.repository.getRegionsList());
         if (nearbyCode) {
-          addRecovery('🧭 주변 시·군까지 넓혀 보기', async () => {
+          addRecovery(curQuery ? `🧭 주변 시·군에서 '${curQuery.length > 12 ? `${curQuery.slice(0, 12)}…` : curQuery}' 찾기` : '🧭 주변 시·군까지 넓혀 보기', async () => {
             this.clearMapBoundsFilter();
             this.state.regionCode = nearbyCode;
             this.state.visibleLimit = PAGE_SIZE;
@@ -2448,6 +2478,19 @@ export class YskFoodApp {
       const cnt = reg.stats?.totalRestaurants ?? 0;
       bar.appendChild(makeChip(reg.regionCode, `${chipName} ${cnt}`, code === reg.regionCode));
     }
+
+    // '주변 함께 보기'(또는 '○○만 보기')는 따로 줄을 만들지 않고 이 줄 맨 앞에 둔다
+    const toggle = this.getNearbyToggle();
+    if (toggle) {
+      const nb = document.createElement('button');
+      nb.type = 'button';
+      nb.className = 'subregion-chip nearby-chip nearby-region-btn';
+      nb.textContent = toggle.label;
+      nb.addEventListener('click', () => this.switchToNearbyToggle(toggle.targetCode));
+      bar.insertBefore(nb, bar.firstChild);
+    }
+    const nearbyRow = document.getElementById('nearby-region-bar');
+    if (nearbyRow) nearbyRow.hidden = Boolean(toggle);
 
     bar.hidden = false;
   }

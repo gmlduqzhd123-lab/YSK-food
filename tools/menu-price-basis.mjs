@@ -41,13 +41,43 @@ export function classifyMenuPriceBasis(name, priceKRW) {
     if (g > 300) return 'per_set';
   }
 
-  if (BUNDLE.test(n)) return 'per_set';
-  if (SIDE_DISH.test(n) && !SINGLE_BOWL.test(n)) return 'per_set';
+  // '한우한마리곰탕'처럼 한 그릇 음식 이름에 묶음 말이 섞인 경우는 1인
+  if (BUNDLE.test(n)) return SINGLE_BOWL.test(n) && price < 20000 ? 'per_person' : 'per_set';
+  // 곁들이 요리라도 전골·샤브샤브 한 냄비(2만 원 미만)는 아래 전골 규칙으로 본다 (만두샤브전골 등)
+  if (isSideDishName(n) && !SINGLE_BOWL.test(n) && !/전골|샤브/.test(n)) return 'per_set';
   if (SIZE_MARK.test(n)) return SINGLE_BOWL.test(n) && !SHARE_DISH.test(n) && price < 20000 ? 'per_person' : 'per_set';
+  // 크기 표시 없는 2만 원 미만 전골·샤브샤브는 1인 냄비 (만두샤브전골 (맑은육수) 10,000원 등)
+  if (/전골|샤브/.test(n) && price < 20000) return 'per_person';
   // 나눠 먹는 요리 이름이 들어가도 덮밥·정식·돈가스처럼 한 그릇 음식이면 1인 기준 (치킨마요덮밥, 보쌈 정식 등)
   if (SHARE_DISH.test(n)) return SINGLE_BOWL.test(n) && price < 20000 ? 'per_person' : 'per_set';
   if (SINGLE_SET.test(n)) return price < 20000 ? 'per_person' : 'per_set';
   if (/전골/.test(n)) return price < 20000 ? 'per_person' : 'per_set';
   if (price >= 35000) return 'per_set';
   return 'per_person';
+}
+
+/** 전·만두·피자 같은 곁들이(나눠 먹는) 요리 이름인지 */
+export function isSideDishName(name) {
+  return SIDE_DISH.test(String(name || ''));
+}
+
+/**
+ * 식당 단위 보정: 1인 메뉴가 하나도 없는데 가격이 붙은 메뉴의 절반 이상이 2만 원 미만 곁들이 요리면
+ * (만두·피자·전 전문점) 그 메뉴들이 이 식당의 주 메뉴이므로 1인 기준으로 본다. 메뉴 배열을 그대로 고친다.
+ */
+export function adjustSpecialtyShopBasis(menus = []) {
+  const priced = menus.filter(m => Number.isFinite(m.priceKRW));
+  if (!priced.length || priced.some(m => m.priceBasis === 'per_person')) return menus;
+  const mains = priced.filter(m => isSideDishName(m.name) && m.priceKRW < 20000 && !MULTI_PERSON.test(m.name) && !PERSON_RANGE.test(m.name) && !BUNDLE.test(m.name));
+  if (mains.length && mains.length * 2 >= priced.length) {
+    for (const m of mains) m.priceBasis = 'per_person';
+  }
+  return menus;
+}
+
+/** 공공 목록(착한가격업소 등)에 적힌 대표 메뉴 가격: 곁들이 요리 이름이어도 그 집 대표 메뉴이므로 2만 원 미만이면 1인 */
+export function classifyListedPriceBasis(name, priceKRW) {
+  const basis = classifyMenuPriceBasis(name, priceKRW);
+  if (basis === 'per_set' && isSideDishName(name) && Number(priceKRW) < 20000 && !MULTI_PERSON.test(String(name)) && !PERSON_RANGE.test(String(name)) && !BUNDLE.test(String(name))) return 'per_person';
+  return basis;
 }

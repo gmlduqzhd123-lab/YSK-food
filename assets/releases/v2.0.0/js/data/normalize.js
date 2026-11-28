@@ -39,12 +39,18 @@ export function isValidCoordinate(lat, lng) {
 /**
  * 지도 표시·범위 계산·좌표 길찾기에 사용할 수 있는 장소인지 검사
  */
+// 좌표 검사 결과 저장 (지도·목록이 다시 그려질 때마다 1만여 곳을 다시 검사하지 않게, 위치 객체 기준)
+const MAPPABLE_CACHE = new WeakMap();
 export function isMappablePlace(place) {
   if (!place || typeof place !== 'object') return false;
-  if (place.location && typeof place.location === 'object') {
-    const { lat, lng, status } = place.location;
-    if (status === 'unverified' || status === 'invalid') return false;
-    return isValidCoordinate(lat, lng);
+  const loc = place.location;
+  if (loc && typeof loc === 'object') {
+    const hit = MAPPABLE_CACHE.get(loc);
+    if (hit !== undefined && hit.lat === loc.lat && hit.lng === loc.lng && hit.status === loc.status) return hit.ok;
+    const { lat, lng, status } = loc;
+    const ok = status === 'unverified' || status === 'invalid' ? false : isValidCoordinate(lat, lng);
+    MAPPABLE_CACHE.set(loc, { lat, lng, status, ok });
+    return ok;
   }
   return isValidCoordinate(place.lat, place.lng);
 }
