@@ -532,9 +532,23 @@ const EXCLUDED_CATEGORIES_FOR_GROUP_MODES = new Set(['포차·술집', '카페·
 const ALCOHOL_OR_BAR_REGEX = /포차|술집|(?<![제경전진원청충여광상무나파양공영성완])주점|양조장|호프|이자카야|맥주|소주|와인|막걸리/;
 const RAW_FISH_OR_ADULT_MENU_REGEX = /선어회|삼치회|활어회|전어회|물회|사시미|해물삼합|돌문어삼합|딱새우회|낙지탕탕이|흑염소/;
 
+// 모드별 적합 여부 저장 (식당 객체·모드 기준, 같은 식당을 모드를 바꿀 때마다 다시 검사하지 않게)
+const SUITABLE_CACHE = new WeakMap();
 export function isSuitableForMode(place, mode = 'general') {
   if (!place || typeof place !== 'object') return false;
   if (!mode || mode === 'general') return true;
+  let byMode = SUITABLE_CACHE.get(place);
+  if (byMode && byMode.name === place.name && mode in byMode.result) return byMode.result[mode];
+  if (!byMode || byMode.name !== place.name) {
+    byMode = { name: place.name, result: {} };
+    SUITABLE_CACHE.set(place, byMode);
+  }
+  const ok = computeSuitableForMode(place, mode);
+  byMode.result[mode] = ok;
+  return ok;
+}
+
+function computeSuitableForMode(place, mode) {
 
   const categories = Array.isArray(place.categoryIds)
     ? place.categoryIds

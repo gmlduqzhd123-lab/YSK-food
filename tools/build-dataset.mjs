@@ -22,7 +22,7 @@ import {
   NATIONWIDE_EXTRA_REGIONS,
   NATIONWIDE_VENUES_BY_REGION
 } from './nationwide-elementary-data.mjs';
-import { classifyMenuPriceBasis } from './menu-price-basis.mjs';
+import { adjustSpecialtyShopBasis, classifyListedPriceBasis, classifyMenuPriceBasis } from './menu-price-basis.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -97,6 +97,8 @@ Object.assign(KAKAO_REFRESH.places, REGION_BOOST.places);
 // 메뉴판 가격의 1인/세트 기준은 메뉴 이름·금액 규칙(tools/menu-price-basis.mjs)으로 다시 판정한다
 for (const place of Object.values(KAKAO_REFRESH.places)) {
   for (const m of place.menus || []) m.priceBasis = classifyMenuPriceBasis(m.name, m.priceKRW);
+  // 만두·피자·전 전문점은 그 메뉴가 주 메뉴이므로 1인 기준으로 보정
+  adjustSpecialtyShopBasis(place.menus || []);
 }
 const REFRESH_SOURCE_ID = 'src-kakao-refresh-20261102';
 // 매달 정기 재확인 결과(tools/kakao-recheck.mjs, GitHub Actions) — 장소 페이지가 사라진 식당 목록
@@ -668,7 +670,8 @@ function buildDataset() {
       const target = rest.menus.find(m => m.name === item.priceMenu) || rest.menus[0];
       if (target) {
         target.priceKRW = item.priceKRW;
-        target.priceBasis = 'per_person';
+        // 목록의 대표 가격도 같은 규칙으로 판정 (대표 메뉴라 곁들이 이름이어도 2만 원 미만이면 1인)
+        target.priceBasis = classifyListedPriceBasis(target.name || item.priceMenu, item.priceKRW);
       }
       rest.rawPriceText = `${item.priceKRW.toLocaleString('ko-KR')}원${target && target.name ? ` (${target.name})` : ''}`;
     }

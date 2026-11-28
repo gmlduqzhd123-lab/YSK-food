@@ -1,7 +1,7 @@
 // 카카오맵 메뉴판 가격의 1인/세트 기준 추정 규칙 검증
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyMenuPriceBasis } from '../tools/menu-price-basis.mjs';
+import { adjustSpecialtyShopBasis, classifyListedPriceBasis, classifyMenuPriceBasis } from '../tools/menu-price-basis.mjs';
 
 const cases = [
   // 최소 주문 안내는 1인 가격
@@ -64,6 +64,11 @@ const cases = [
   ['갈비탕(특)', 15000, 'per_person'],
   ['런치A세트-샤브샤브(전각)', 16900, 'per_person'],
   ['꼬막무침밥상', 23000, 'per_person'],
+  // 한 그릇 음식에 묶음 말이 섞인 경우, 1인 전골
+  ['한우한마리곰탕', 8000, 'per_person'],
+  ['삼계탕(한마리)', 14000, 'per_person'],
+  ['만두샤브전골 (맑은육수)', 10000, 'per_person'],
+  ['곱창전골 (대)', 45000, 'per_set'],
   // 이름에 단서가 없는 고가 메뉴는 세트로 본다
   ['한우 모둠구이', 89000, 'per_set'],
   ['스페셜', 45000, 'per_set']
@@ -73,4 +78,23 @@ test('메뉴 이름·금액으로 1인/세트 가격 기준을 추정한다', ()
   for (const [name, price, expected] of cases) {
     assert.equal(classifyMenuPriceBasis(name, price), expected, `${name} ${price}원`);
   }
+});
+
+test('만두·피자 전문점은 곁들이 이름이어도 주 메뉴를 1인 기준으로 본다', () => {
+  const shop = [{ name: '평양손만두(매운맛)', priceKRW: 12000 }, { name: '평양손만두(물만두)', priceKRW: 12000 }, { name: '왕만두 (8개)', priceKRW: 9000 }];
+  for (const m of shop) m.priceBasis = classifyMenuPriceBasis(m.name, m.priceKRW);
+  adjustSpecialtyShopBasis(shop);
+  assert.deepEqual(shop.map(m => m.priceBasis), ['per_person', 'per_person', 'per_set']);
+  // 1인 메뉴가 이미 있으면 그대로 둔다 (곁들이 만두는 세트)
+  const mixed = [{ name: '칼국수', priceKRW: 9000 }, { name: '찐만두', priceKRW: 6000 }];
+  for (const m of mixed) m.priceBasis = classifyMenuPriceBasis(m.name, m.priceKRW);
+  adjustSpecialtyShopBasis(mixed);
+  assert.deepEqual(mixed.map(m => m.priceBasis), ['per_person', 'per_set']);
+});
+
+test('공공 목록의 대표 메뉴 가격', () => {
+  assert.equal(classifyListedPriceBasis('치즈피자', 8800), 'per_person');
+  assert.equal(classifyListedPriceBasis('고기만두', 5000), 'per_person');
+  assert.equal(classifyListedPriceBasis('탕수육+쟁반짜장2+만두', 27000), 'per_set');
+  assert.equal(classifyListedPriceBasis('김치찌개', 8000), 'per_person');
 });
