@@ -9,46 +9,46 @@
       "regionCode": "jn-yeosu",
       "path": "data/releases/2026.10.1/regions/jn-yeosu.json",
       "restaurantCount": 300,
-      "groupVerifiedCount": 253,
+      "groupVerifiedCount": 254,
       "unverifiedCoordCount": 43,
       "updatedAt": "2026-10-19",
-      "checksum": "9e582f76c0b392c290488008f5a09309e46661e16982284f8fa9dd9bc2c80700"
+      "checksum": "12920ce9c3e25112628fc78b93fbeedfcd983c67088f0fb197db0cbcd8ec46d6"
     },
     "jn-suncheon": {
       "regionCode": "jn-suncheon",
       "path": "data/releases/2026.10.1/regions/jn-suncheon.json",
-      "restaurantCount": 300,
-      "groupVerifiedCount": 271,
+      "restaurantCount": 299,
+      "groupVerifiedCount": 268,
       "unverifiedCoordCount": 43,
       "updatedAt": "2026-10-19",
-      "checksum": "32e87dc14d54e4f05855494bcc8230a3f92fc0a2ba12854b4efe3bca6867554d"
+      "checksum": "00ba8ac25004ecae980e0c5d23512a2555ec827012aa26480ddf9995de424d8a"
     },
     "jn-gwangyang": {
       "regionCode": "jn-gwangyang",
       "path": "data/releases/2026.10.1/regions/jn-gwangyang.json",
-      "restaurantCount": 198,
+      "restaurantCount": 196,
       "groupVerifiedCount": 142,
       "unverifiedCoordCount": 20,
       "updatedAt": "2026-10-19",
-      "checksum": "c16e3dd654739dbf7e48ca9c4823a02ea321220295099eef99cb4101e5e0a983"
+      "checksum": "bdb43cf9969c58a30dec8a53de11a8926a0f9a7258c54da8e415def310abba62"
     },
     "jn-boseong": {
       "regionCode": "jn-boseong",
       "path": "data/releases/2026.10.1/regions/jn-boseong.json",
       "restaurantCount": 57,
-      "groupVerifiedCount": 42,
+      "groupVerifiedCount": 41,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "6cd456234837c1acced4df28a7e1a0393b34139f2436588cd9b1c74744624664"
+      "checksum": "14abdcf691f4e36c43c68020ac144ee9a9b6cc69ea74c6528080db04d2bf4742"
     },
     "jn-goheung": {
       "regionCode": "jn-goheung",
       "path": "data/releases/2026.10.1/regions/jn-goheung.json",
       "restaurantCount": 77,
-      "groupVerifiedCount": 34,
+      "groupVerifiedCount": 33,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "841e1f93c811a37fa7552c32c1e55f72e1a8db5d5af763714a668fbe445ff509"
+      "checksum": "ef0ec2368ca5d5d64e5fb549711f18efcdd043f1b3bd00c6fd06215c828e02c6"
     },
     "jn-mokpo": {
       "regionCode": "jn-mokpo",
@@ -57,142 +57,142 @@
       "groupVerifiedCount": 217,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "025025ba06a63bf9aa7ad0db7467490ec3630998a379c729d11c7d5dcba84ae6"
+      "checksum": "bc1b4cb70b773aea3047195b74746f388047024f529b672c1cafd3da93081df7"
     },
     "gj-donggu": {
       "regionCode": "gj-donggu",
       "path": "data/releases/2026.10.1/regions/gj-donggu.json",
-      "restaurantCount": 250,
+      "restaurantCount": 249,
       "groupVerifiedCount": 200,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "4db19777be21fea88a30898dd0492279971c9e6342d5c5298a2b0d56086736a2"
+      "checksum": "3e11b20866a02ca3c96303b2fc01003adc3ea87e4de6b141d12fea033cba8f64"
     },
     "jb-jeonju": {
       "regionCode": "jb-jeonju",
       "path": "data/releases/2026.10.1/regions/jb-jeonju.json",
-      "restaurantCount": 350,
-      "groupVerifiedCount": 320,
+      "restaurantCount": 349,
+      "groupVerifiedCount": 314,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "23d2d525d5fa9c691ee29688041d5112c842f3235d71c555ae71844b413f539a"
+      "checksum": "0041cd6d8e8a26ba30a4693aab6a359e6bef99bdd1ab02d7e071a39d51305e96"
     },
     "jj-jeju": {
       "regionCode": "jj-jeju",
       "path": "data/releases/2026.10.1/regions/jj-jeju.json",
-      "restaurantCount": 550,
-      "groupVerifiedCount": 479,
+      "restaurantCount": 548,
+      "groupVerifiedCount": 471,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ff5e55457b635f7a34b93eb96f11dabd56ba1afcd821ea310937276cd29b417b"
+      "checksum": "e9368231c47a0dbab378a98a3ba2704b9c123667cffc5bc73b7509c76673bf26"
     },
     "gw-gangneung": {
       "regionCode": "gw-gangneung",
       "path": "data/releases/2026.10.1/regions/gw-gangneung.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 308,
+      "groupVerifiedCount": 303,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "b0d09a1cbfd77a97b66316013af904284fdd81e510790e912a8d36cc94d531e8"
+      "checksum": "19bb78ad6d139bfff38950ccc2e4198aeaff520ea037abc556c34c85b2f749fc"
     },
     "gb-gyeongju": {
       "regionCode": "gb-gyeongju",
       "path": "data/releases/2026.10.1/regions/gb-gyeongju.json",
-      "restaurantCount": 350,
-      "groupVerifiedCount": 321,
+      "restaurantCount": 349,
+      "groupVerifiedCount": 317,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "76a89360810d80eac9e702a4f4bb257d0b590888f241e0a71f80468af8e71564"
+      "checksum": "b427a8e395cbc41f12007c5cf71358e245db1a0e532462633efa70ec3a62336d"
     },
     "seoul-jongno": {
       "regionCode": "seoul-jongno",
       "path": "data/releases/2026.10.1/regions/seoul-jongno.json",
-      "restaurantCount": 350,
-      "groupVerifiedCount": 316,
+      "restaurantCount": 347,
+      "groupVerifiedCount": 310,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "832073d12e0badb5c4bc685e566a48e8360d83696efaf801ee6ccd3a48bd8a3f"
+      "checksum": "fbe0581c8826005e87b3672ae76b85aac01a8497ba9ce4b62ded9a9987c84cc8"
     },
     "busan-haeundae": {
       "regionCode": "busan-haeundae",
       "path": "data/releases/2026.10.1/regions/busan-haeundae.json",
-      "restaurantCount": 349,
-      "groupVerifiedCount": 316,
+      "restaurantCount": 346,
+      "groupVerifiedCount": 309,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "826f453ddaa9e0299d808eee5826ded909295ed2f7c2caf12264bd0746824bc8"
+      "checksum": "c88985b3a256f934c91be43f8f3f855970ce5eb891fecb82c7f14a74fc0860c8"
     },
     "gyeonggi-suwon": {
       "regionCode": "gyeonggi-suwon",
       "path": "data/releases/2026.10.1/regions/gyeonggi-suwon.json",
-      "restaurantCount": 400,
-      "groupVerifiedCount": 324,
+      "restaurantCount": 398,
+      "groupVerifiedCount": 322,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "149f29524deb9e495e301a93186ee49e8b88f594a9fbcad737e6d67fc526d061"
+      "checksum": "1aa2a7dff26899e9fbbaaf1647de1f59d332c3ab739a7cf6300805c94d7aa3e9"
     },
     "incheon-junggu": {
       "regionCode": "incheon-junggu",
       "path": "data/releases/2026.10.1/regions/incheon-junggu.json",
-      "restaurantCount": 300,
-      "groupVerifiedCount": 252,
+      "restaurantCount": 295,
+      "groupVerifiedCount": 248,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "52a7830fd7b64b41ffb0dd3f597dfa618e1d5f52e3317b86ad832c6aee089323"
+      "checksum": "ec0ed6c8a38b241156febc04b966a5d93460125b593a7ef4978cd7ecc6cdd0b3"
     },
     "gw-chuncheon": {
       "regionCode": "gw-chuncheon",
       "path": "data/releases/2026.10.1/regions/gw-chuncheon.json",
-      "restaurantCount": 300,
-      "groupVerifiedCount": 264,
+      "restaurantCount": 297,
+      "groupVerifiedCount": 261,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "8001d21a28c988d13a56516af98cd207028cff7b2d415b9aa9cb3cd68fada3e1"
+      "checksum": "9c5a016e41dd61a87333423e740d2914ee940607321799a721d05aaeda939d25"
     },
     "daejeon-yuseong": {
       "regionCode": "daejeon-yuseong",
       "path": "data/releases/2026.10.1/regions/daejeon-yuseong.json",
-      "restaurantCount": 300,
-      "groupVerifiedCount": 266,
+      "restaurantCount": 297,
+      "groupVerifiedCount": 262,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2fb8e0c56dd3613938004931cda0bf216e45dc661d7c0dbaff817f6e9e9cbda6"
+      "checksum": "01f495d44e8d3d4613fbda1d1c2d45d574f160600406526e0ff88af8cb6ddd9d"
     },
     "cn-gongju": {
       "regionCode": "cn-gongju",
       "path": "data/releases/2026.10.1/regions/cn-gongju.json",
-      "restaurantCount": 250,
-      "groupVerifiedCount": 205,
+      "restaurantCount": 248,
+      "groupVerifiedCount": 202,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ae2cbd6d1451a4c853c8d6f94773e999d647523c86c4d03fadabf3fe51df6d85"
+      "checksum": "d0a718bd349f841e1e958c83a4c7a12b5088ff3c4e2d6823df703b8860a8cb7f"
     },
     "daegu-junggu": {
       "regionCode": "daegu-junggu",
       "path": "data/releases/2026.10.1/regions/daegu-junggu.json",
-      "restaurantCount": 300,
-      "groupVerifiedCount": 265,
+      "restaurantCount": 298,
+      "groupVerifiedCount": 260,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "fd1aec3a5110734e27c1b08a2e6ee7561113799a7baedf19a663940fafd44b15"
+      "checksum": "c1774df3810cf433bf9672b6d72d1dd5b05776394f1f5b29c55098331fcd45e7"
     },
     "gn-tongyeong": {
       "regionCode": "gn-tongyeong",
       "path": "data/releases/2026.10.1/regions/gn-tongyeong.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 307,
+      "groupVerifiedCount": 305,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "cf40bbe572c345e01e05ca2421c232e3fec25dfaf5806d2c7b23ae6fa0f12bb1"
+      "checksum": "f1989b3e292e23ccaa2de4ac2faadcc9bac2062549bf9b038438e988a27a5e03"
     },
     "seoul-gangnam": {
       "regionCode": "seoul-gangnam",
       "path": "data/releases/2026.10.1/regions/seoul-gangnam.json",
       "restaurantCount": 112,
-      "groupVerifiedCount": 78,
+      "groupVerifiedCount": 77,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2acd371d10bd5f2742997b166a073d73dcb59875456af2f7056453f318f35aa1"
+      "checksum": "02404740282c99e46aed5fe805f077500ae1daa6a17f90be715ccb546d208781"
     },
     "seoul-seocho": {
       "regionCode": "seoul-seocho",
@@ -201,7 +201,7 @@
       "groupVerifiedCount": 73,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "7f53a1caed2f13fb0d161b2a8686c11aaabc646e0ac25ce59f0947622ed40e63"
+      "checksum": "3bd5cf2ca78c2f72be1ee16e820a8dc47285bae3702c53ee93dd71f5fe083f7e"
     },
     "seoul-songpa": {
       "regionCode": "seoul-songpa",
@@ -210,34 +210,34 @@
       "groupVerifiedCount": 62,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "8e1c36c8b096f59d4ecbddfa42396fdc130d4b11c4786e5d6c4bfc0670682d93"
+      "checksum": "c36f24339bceab304fe54d81d61f2e6813b35822073b47d6a2c1207df4dcffd0"
     },
     "seoul-gangdong": {
       "regionCode": "seoul-gangdong",
       "path": "data/releases/2026.10.1/regions/seoul-gangdong.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 69,
+      "restaurantCount": 78,
+      "groupVerifiedCount": 68,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "c8a9b5d7c8f1e0d01422d776ce7fc52f3cdbbc15f74a4751092223d2fbefdf62"
+      "checksum": "d94544e9837d30602284af4a7a4cc16fea2d3c44757dbdd73b6c0a88bec14ccd"
     },
     "seoul-mapo": {
       "regionCode": "seoul-mapo",
       "path": "data/releases/2026.10.1/regions/seoul-mapo.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 57,
+      "groupVerifiedCount": 56,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "609bed0e3e82c348ca8982d86da2035d3401cc2907b3a69e70b5487d1b03e3c4"
+      "checksum": "294c6ffd7791cf93012d815d357f71a7d9a350b558c567f8455cfd75c5580d0a"
     },
     "seoul-yongsan": {
       "regionCode": "seoul-yongsan",
       "path": "data/releases/2026.10.1/regions/seoul-yongsan.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 58,
+      "groupVerifiedCount": 57,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "f801dc5134ce205037e8d4c4a45c582a740f8b59fd9c4fddf708cbb2c9363b9a"
+      "checksum": "f00a405edc1857f64e07112c54c702e6ddb5d602f6d6af64ea29707ccf0eafde"
     },
     "seoul-junggu": {
       "regionCode": "seoul-junggu",
@@ -246,7 +246,7 @@
       "groupVerifiedCount": 64,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "fb93cf55b955e21dc29e494f520f70a03f9c38a1711959135225fcab17786297"
+      "checksum": "7936b7038a8701bb9f98fa5c680bb76566e533cd7f9f5f0898beeef48234b3d6"
     },
     "seoul-seongdong": {
       "regionCode": "seoul-seongdong",
@@ -255,16 +255,16 @@
       "groupVerifiedCount": 75,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "eda825747adf5d7b7b8c9bd3e8b3ac21640fac50ac3df3afb0072cde4eb86125"
+      "checksum": "423870b8f85270181df2d715e5a10ba3237071a548015f28a766749f9c45ec4d"
     },
     "seoul-gwangjin": {
       "regionCode": "seoul-gwangjin",
       "path": "data/releases/2026.10.1/regions/seoul-gwangjin.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 69,
+      "restaurantCount": 79,
+      "groupVerifiedCount": 67,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ad1511b0353c7cfe8ab25f1da0ef87e5206a7b41047c2162d3efdc220b649443"
+      "checksum": "e2aeac016c0d4435e02827c979a6054789b0bf80c077b7d763e6345ff1a6df5c"
     },
     "seoul-dongdaemun": {
       "regionCode": "seoul-dongdaemun",
@@ -273,52 +273,52 @@
       "groupVerifiedCount": 66,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "73cf1e7818d491ccd19bab9cb5c00fcb3f4a5effc92ecdc65e420797c245203c"
+      "checksum": "f19eb5dada4da9ffa8828eab14994536857d1cdc0ed7d48b4883c682cc49cd5c"
     },
     "seoul-jungnang": {
       "regionCode": "seoul-jungnang",
       "path": "data/releases/2026.10.1/regions/seoul-jungnang.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 66,
+      "groupVerifiedCount": 64,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "3879d552904f60ae583560858436804dfb4dd7e17b48b0b903ce4501b8da627e"
+      "checksum": "a04596f6aa8bc6a81f7b8cd36d2d5326f7886799d0dfbdd594f2169a96c145df"
     },
     "seoul-seongbuk": {
       "regionCode": "seoul-seongbuk",
       "path": "data/releases/2026.10.1/regions/seoul-seongbuk.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 72,
+      "restaurantCount": 79,
+      "groupVerifiedCount": 71,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9cece02bb44cce6951ce83b745cabe1b4e083794241cd1578b0549f3cc7d74b8"
+      "checksum": "ba9defc61ee4397931909dc66188a673825ac5907e9822655da3195184164e28"
     },
     "seoul-gangbuk": {
       "regionCode": "seoul-gangbuk",
       "path": "data/releases/2026.10.1/regions/seoul-gangbuk.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 75,
+      "groupVerifiedCount": 73,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "4013b964dfbf5697f7a51e6e490dc6e6db9750cc73017ed0191b2c070bf92e7a"
+      "checksum": "4b6ed01bd976e23a53d407da6e7cf3a74b342140a3b817d44ba024b3f946a281"
     },
     "seoul-dobong": {
       "regionCode": "seoul-dobong",
       "path": "data/releases/2026.10.1/regions/seoul-dobong.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 62,
+      "groupVerifiedCount": 61,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "287e256009071d3ca4b92dd13520e69f36ebbf3b4f7152bb5239f8861443bd38"
+      "checksum": "7377f373a9216ed0ea22b5e43b59cff336641ace6269d804f669858cbc4a84ba"
     },
     "seoul-nowon": {
       "regionCode": "seoul-nowon",
       "path": "data/releases/2026.10.1/regions/seoul-nowon.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 63,
+      "restaurantCount": 79,
+      "groupVerifiedCount": 62,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ff61a58057257a34db3fd435c09d57d5b70888e45e70097fa13bbbd24be90aca"
+      "checksum": "e7279bcc38aca06f10437b959ff1bfefeb0d526337040cb28dbbdfed8424e3fa"
     },
     "seoul-eunpyeong": {
       "regionCode": "seoul-eunpyeong",
@@ -327,34 +327,34 @@
       "groupVerifiedCount": 65,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "bd7c4e461060dc30b993dded59d61160dd8d2832d7c87e4a08f80e0d7ecf4cd5"
+      "checksum": "4457c4d4fc36f5e9e18ad7f652ab778a20c16993078293644845372adaa32dfb"
     },
     "seoul-seodaemun": {
       "regionCode": "seoul-seodaemun",
       "path": "data/releases/2026.10.1/regions/seoul-seodaemun.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 55,
+      "groupVerifiedCount": 56,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "b9aada61701b35809b09fbac6fdef7b12760d18982d1d2451924c97b06ce9a65"
+      "checksum": "17ea64e9f00f3be90363e6a39dffaa75f4d8928af2cee6999b73bb4001c17726"
     },
     "seoul-yeongdeungpo": {
       "regionCode": "seoul-yeongdeungpo",
       "path": "data/releases/2026.10.1/regions/seoul-yeongdeungpo.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 74,
+      "groupVerifiedCount": 72,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "f9fc3b624e8175efc423306ccc173e98893db94efcf14361f4824093c3018210"
+      "checksum": "06e27b5defc694be782cfb0e99080282d9ca7b3f10c2567b0fe62ae983eea7b3"
     },
     "seoul-dongjak": {
       "regionCode": "seoul-dongjak",
       "path": "data/releases/2026.10.1/regions/seoul-dongjak.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 71,
+      "restaurantCount": 78,
+      "groupVerifiedCount": 69,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "e44bc4cf703cb848520565063cd1f4a4d59d48b8223d06c52c60602e04238db4"
+      "checksum": "a904504ab38e3d57fe0453f0c28d9288547a4d9b88339760b506110ad4e928a9"
     },
     "seoul-gwanak": {
       "regionCode": "seoul-gwanak",
@@ -363,34 +363,34 @@
       "groupVerifiedCount": 55,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "eec4c7b6e6bc98ea698fa12305812495e7106b1f8a9bd68db58c8bf946d58858"
+      "checksum": "692f21cced4e18c86ff26c70727ffe3b8c4d0a3bfbc9a02f0d5dbcc9575b056c"
     },
     "seoul-guro": {
       "regionCode": "seoul-guro",
       "path": "data/releases/2026.10.1/regions/seoul-guro.json",
-      "restaurantCount": 80,
-      "groupVerifiedCount": 61,
+      "restaurantCount": 79,
+      "groupVerifiedCount": 59,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "808bd3a3a919c36552a1962d4b7ce035ef4ff85df7c945761cbe98cd1442cfc4"
+      "checksum": "09037bf1ccddb2c1086d3ab349523c859acebe94280fd2d43c8b551e790d184a"
     },
     "seoul-geumcheon": {
       "regionCode": "seoul-geumcheon",
       "path": "data/releases/2026.10.1/regions/seoul-geumcheon.json",
-      "restaurantCount": 79,
-      "groupVerifiedCount": 68,
+      "restaurantCount": 78,
+      "groupVerifiedCount": 67,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "07620f0c0941c700bbc0455623e0f7f143b042b5347f5221d3be8d033b267350"
+      "checksum": "b78940326d4fd6fa651cf10b166ddff015828e0ca3775eefd80039d3972350ae"
     },
     "seoul-yangcheon": {
       "regionCode": "seoul-yangcheon",
       "path": "data/releases/2026.10.1/regions/seoul-yangcheon.json",
       "restaurantCount": 80,
-      "groupVerifiedCount": 69,
+      "groupVerifiedCount": 68,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "d3b279feda6d03effefbd1136041821e464a324bcd599bb52f86dc17a07f69a6"
+      "checksum": "5b26b14224311060f770da7856f260558749e157c6ecc1d866e5febd5ae190d2"
     },
     "seoul-gangseo": {
       "regionCode": "seoul-gangseo",
@@ -399,61 +399,61 @@
       "groupVerifiedCount": 62,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "cf77c30e50e5c80cddc7437dd2f7d3d743f3bac1c0c06ee5cb31291c2fe1ff54"
+      "checksum": "fb7e74e2a8115db2a2062ee438544252ec7e1b69e0604dbadd279508e4f5b4c0"
     },
     "gyeonggi-seongnam": {
       "regionCode": "gyeonggi-seongnam",
       "path": "data/releases/2026.10.1/regions/gyeonggi-seongnam.json",
       "restaurantCount": 200,
-      "groupVerifiedCount": 188,
+      "groupVerifiedCount": 186,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9d475ff48c40cabc5e434d60fd258a45c8643d6358b19eaae75e36849f1c5698"
+      "checksum": "8c4f2dc54f5ce2b27048292aead8b896fc6351b15b38bf7af4550282a636883d"
     },
     "gyeonggi-goyang": {
       "regionCode": "gyeonggi-goyang",
       "path": "data/releases/2026.10.1/regions/gyeonggi-goyang.json",
-      "restaurantCount": 200,
-      "groupVerifiedCount": 180,
+      "restaurantCount": 198,
+      "groupVerifiedCount": 177,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2ce0bd14460f55ec728cd91ab2df92943667b507b83102c1171283530907464c"
+      "checksum": "3d5a6282b940054040b4e0ad48b44998a2bb34f1637396b8ddbc6040c83c2fe0"
     },
     "gyeonggi-bucheon": {
       "regionCode": "gyeonggi-bucheon",
       "path": "data/releases/2026.10.1/regions/gyeonggi-bucheon.json",
-      "restaurantCount": 160,
-      "groupVerifiedCount": 143,
+      "restaurantCount": 157,
+      "groupVerifiedCount": 139,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "f1c41f54c6a660e05e231298b2a3ff04d48545ebd6b799e24a74749a6f6e9683"
+      "checksum": "b9472840b65d71a44baff5cdb1df0e107a5d7cf132e8ca45347018bd85938211"
     },
     "gyeonggi-anyang": {
       "regionCode": "gyeonggi-anyang",
       "path": "data/releases/2026.10.1/regions/gyeonggi-anyang.json",
-      "restaurantCount": 130,
-      "groupVerifiedCount": 121,
+      "restaurantCount": 129,
+      "groupVerifiedCount": 117,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "b420837530955f1501ef34a4b2b6a133418f8baeacdb065d1f4585812c6c3061"
+      "checksum": "6c506ecb4f23e91cd45b0ea628669e2981d221fb7377675e016d34d73cf40c31"
     },
     "gyeonggi-ansan": {
       "regionCode": "gyeonggi-ansan",
       "path": "data/releases/2026.10.1/regions/gyeonggi-ansan.json",
       "restaurantCount": 160,
-      "groupVerifiedCount": 140,
+      "groupVerifiedCount": 138,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "b69b37cc68b18c20beb80ba23d8c509dfbc30c500c7f4589adb087b85a72294d"
+      "checksum": "b91d7c4d5ec615628affd8c2fc14c5a74ace9d518596aa74b8a9a67a35f1a977"
     },
     "gyeonggi-hwaseong": {
       "regionCode": "gyeonggi-hwaseong",
       "path": "data/releases/2026.10.1/regions/gyeonggi-hwaseong.json",
-      "restaurantCount": 200,
-      "groupVerifiedCount": 182,
+      "restaurantCount": 199,
+      "groupVerifiedCount": 179,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "494d2021bb05e19568496eabb13540510f47fe69f038a902d77cae22cc61e621"
+      "checksum": "55bcbadc1a18c842a0083429a8a17a402efb41e60abd687f1453ea797ae2fb86"
     },
     "gyeonggi-pyeongtaek": {
       "regionCode": "gyeonggi-pyeongtaek",
@@ -462,34 +462,34 @@
       "groupVerifiedCount": 147,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "451e2f4867b77e6c489942f56aa234dddb433661258e9161e6f83886e5c8c971"
+      "checksum": "35a8581802ab32f7c4571a2d475799a79d869b2783786f0b623b17abf1715fbf"
     },
     "gyeonggi-siheung": {
       "regionCode": "gyeonggi-siheung",
       "path": "data/releases/2026.10.1/regions/gyeonggi-siheung.json",
       "restaurantCount": 130,
-      "groupVerifiedCount": 120,
+      "groupVerifiedCount": 118,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "35c9e2f4a98a2d3907662bc21dce48ab38cf6c5aa523e000558d7f79845a349e"
+      "checksum": "11b0b9cbede8650ff97d0961a75eca12767fa1216d792dc7f99bd611358300dc"
     },
     "gyeonggi-paju": {
       "regionCode": "gyeonggi-paju",
       "path": "data/releases/2026.10.1/regions/gyeonggi-paju.json",
       "restaurantCount": 130,
-      "groupVerifiedCount": 114,
+      "groupVerifiedCount": 113,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ec8af179608f4c6d33db300c37ffb52b7c65ae187ec8c017b6a2d33f7ff6d2b2"
+      "checksum": "03a7807a4f5eec2d53ce553f34a2cc353c3e78736f99a2337d226b8f05dc4cd0"
     },
     "gyeonggi-gimpo": {
       "regionCode": "gyeonggi-gimpo",
       "path": "data/releases/2026.10.1/regions/gyeonggi-gimpo.json",
-      "restaurantCount": 130,
-      "groupVerifiedCount": 120,
+      "restaurantCount": 129,
+      "groupVerifiedCount": 119,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "10a0769a04128fd8c869ffd7d40f80fe357c81d8be6b4762f562a1fc95dedd11"
+      "checksum": "b2916473c98c1c9192c71bfbc4c3a529e0dc3c2d338e44d7d859c5d0318e9081"
     },
     "gyeonggi-uijeongbu": {
       "regionCode": "gyeonggi-uijeongbu",
@@ -498,16 +498,16 @@
       "groupVerifiedCount": 112,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "526da4817322c2dadce0d68d8f5b4aa8b3d6243c1dce504cbf9c045d545fc6ed"
+      "checksum": "8cf154ac441d15b3bf3a2dc47880e52406d5abdd0ebac11f34d9a51f6e7ccd2e"
     },
     "gyeonggi-namyangju": {
       "regionCode": "gyeonggi-namyangju",
       "path": "data/releases/2026.10.1/regions/gyeonggi-namyangju.json",
-      "restaurantCount": 160,
-      "groupVerifiedCount": 148,
+      "restaurantCount": 159,
+      "groupVerifiedCount": 146,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "455d91310534e16cbdf3b4fafa1336fe58226e695da2d8c2f0245264397b9449"
+      "checksum": "f5cc96887fe55415f4bcc5425f0171a59d57f9563b309e58eb6a8e0f79ed9baf"
     },
     "gyeonggi-gwangju": {
       "regionCode": "gyeonggi-gwangju",
@@ -516,25 +516,25 @@
       "groupVerifiedCount": 93,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "04ee3b44b91a939a94039526db0c3e4ff3409b4bc52f22dbfe1be0477154b237"
+      "checksum": "2b267f562cf1166862b17fd2774e5812e086adfa3f56128a984630e2f64249bf"
     },
     "gyeonggi-hanam": {
       "regionCode": "gyeonggi-hanam",
       "path": "data/releases/2026.10.1/regions/gyeonggi-hanam.json",
-      "restaurantCount": 100,
-      "groupVerifiedCount": 99,
+      "restaurantCount": 99,
+      "groupVerifiedCount": 98,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2e11965f2b671e84681214424c44d95e529e51684ddb80b5c4d62dd371d0aa68"
+      "checksum": "c8b194644a08cb2b5acf1ba030784ae44c7e258b031a30a6c356c06de6a8778d"
     },
     "gyeonggi-gwangmyeong": {
       "regionCode": "gyeonggi-gwangmyeong",
       "path": "data/releases/2026.10.1/regions/gyeonggi-gwangmyeong.json",
       "restaurantCount": 90,
-      "groupVerifiedCount": 83,
+      "groupVerifiedCount": 82,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "4be4a291565e60b2b9536b18dd9f20fe5fa2fdeadc01ad454d2060887e38d611"
+      "checksum": "f3344726dc20e6f3b459cdcf986837e40935fe5dc26bfd3c62391881d8a1dd98"
     },
     "gyeonggi-gunpo": {
       "regionCode": "gyeonggi-gunpo",
@@ -543,7 +543,7 @@
       "groupVerifiedCount": 81,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "17b47e160a0fae06ae384e265c7ab46dedd7442162c04785187e65188304023e"
+      "checksum": "588111a86afdd741618dd0655f773e7f216e8738ee70fabefc897cc0457e0bdf"
     },
     "gyeonggi-yangju": {
       "regionCode": "gyeonggi-yangju",
@@ -552,7 +552,7 @@
       "groupVerifiedCount": 81,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "c19f6e375f7db3775c359eb7db53b82cc2481111e00bc54e0269f07548fb6d67"
+      "checksum": "030aaf0d5f5f80a8fb0f30bd5da8d72889d0ff83a6e413d344c6a0d39d5528d1"
     },
     "gyeonggi-osan": {
       "regionCode": "gyeonggi-osan",
@@ -561,34 +561,34 @@
       "groupVerifiedCount": 85,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "cfaa1b2e4c10a2db6a2df448b291a6c48ffe0b17cedb088345f3074fb371ffdf"
+      "checksum": "657c15434321fc747e30f6434c80deb34122f32ec3ab73f5782d8852be09b5c2"
     },
     "gyeonggi-icheon": {
       "regionCode": "gyeonggi-icheon",
       "path": "data/releases/2026.10.1/regions/gyeonggi-icheon.json",
-      "restaurantCount": 90,
-      "groupVerifiedCount": 79,
+      "restaurantCount": 89,
+      "groupVerifiedCount": 76,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "8440d1334194afc0bc5fcdd33d52bbe29b940c2c2ed648a30df177972f15146a"
+      "checksum": "d5be2e3bc266a24ddf134c4610e29fd2609ff65387a115479cf815a6b47efe5c"
     },
     "gyeonggi-anseong": {
       "regionCode": "gyeonggi-anseong",
       "path": "data/releases/2026.10.1/regions/gyeonggi-anseong.json",
-      "restaurantCount": 60,
+      "restaurantCount": 59,
       "groupVerifiedCount": 53,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "ca548e34f88668c963bcfb510ca3d17791ff5f1fb5a26061e153cf40d3e71cab"
+      "checksum": "5b1f20a715e110afeb78dcc68722ca68866a075e03fa71b0d947e4475046e805"
     },
     "gyeonggi-guri": {
       "regionCode": "gyeonggi-guri",
       "path": "data/releases/2026.10.1/regions/gyeonggi-guri.json",
-      "restaurantCount": 60,
-      "groupVerifiedCount": 54,
+      "restaurantCount": 58,
+      "groupVerifiedCount": 51,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "308a4477455d544f9cf4768107180e70361b0870a6e975a539284bea05bf3244"
+      "checksum": "9ac0808c8185a7eebefe665fa07f6e92fc2fd02c9f9bdc9e789c9e4a4318b18a"
     },
     "gyeonggi-uiwang": {
       "regionCode": "gyeonggi-uiwang",
@@ -597,7 +597,7 @@
       "groupVerifiedCount": 54,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2c1f0216f65dd6bbabb2ba5fe4bfb6f5ca84b5146f9c3f7b3bb0a7aaa7470a42"
+      "checksum": "65cfb256eebeedb9b583cc5abd5dd23bb96da1cd276ce3c3e70dc62170ca3939"
     },
     "gyeonggi-pocheon": {
       "regionCode": "gyeonggi-pocheon",
@@ -606,7 +606,7 @@
       "groupVerifiedCount": 57,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "a77461893893d94ce7bb7b8f35f8996d4ac0db4e92506f30889f28a32bb529e4"
+      "checksum": "3b88b5c4f82647d5404196587bc5b45a8bd2ad50b046f66cf6dc3e90c6503359"
     },
     "gyeonggi-yangpyeong": {
       "regionCode": "gyeonggi-yangpyeong",
@@ -615,7 +615,7 @@
       "groupVerifiedCount": 50,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "fc525cfe9835ccde9d7fd2161a9fc5b8395d68bd55781d21b1066ca5440d9787"
+      "checksum": "a4fc22defc81066c88436f106f1ff13d9ef5a254ea6f60cc059f354c3318673a"
     },
     "gyeonggi-yeoju": {
       "regionCode": "gyeonggi-yeoju",
@@ -624,7 +624,7 @@
       "groupVerifiedCount": 55,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "5fdcdb4f95473332e8ad429c09df124f00bbbe04c9df52b9a18bc9f50c74e312"
+      "checksum": "733a42b8b27e8c1bed5b70566431ef2506af4c8182330a0aca15011b52c3c432"
     },
     "gyeonggi-dongducheon": {
       "regionCode": "gyeonggi-dongducheon",
@@ -633,16 +633,16 @@
       "groupVerifiedCount": 52,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "5ca74172d7fa14a4d9698b4693455f492a32cc002e05e3bc908be06e8bc0fbbd"
+      "checksum": "06c8499b10d594073894dae4e74856ef50ff263906356e3e97cb1b8a79b7896f"
     },
     "gyeonggi-gwacheon": {
       "regionCode": "gyeonggi-gwacheon",
       "path": "data/releases/2026.10.1/regions/gyeonggi-gwacheon.json",
-      "restaurantCount": 60,
-      "groupVerifiedCount": 54,
+      "restaurantCount": 59,
+      "groupVerifiedCount": 53,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9a296a7127157b34cc6bf78ebd425312b6101967ca612181a2a038587c860803"
+      "checksum": "d195991c3c24647ac675f7f61213e059e75472638cbe4de72754dd0fe5bc5e00"
     },
     "gyeonggi-gapyeong": {
       "regionCode": "gyeonggi-gapyeong",
@@ -651,7 +651,7 @@
       "groupVerifiedCount": 56,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "d0f1e5a095d539f4de4d619bd9c0446d63262f15b2ca04e371a417a29dbca28d"
+      "checksum": "94a7582512a837936d87c13cbf4f7219524ac9a5ac321d4fb099891b4cf0e7d7"
     },
     "gyeonggi-yeoncheon": {
       "regionCode": "gyeonggi-yeoncheon",
@@ -660,79 +660,79 @@
       "groupVerifiedCount": 53,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "294fa7e347801b279849a07b2f4dcb7a1532bf7732181927b59cbf2d6b0b8250"
+      "checksum": "472af02d4839286e766b1fcc866d7e88b0892ff65758f147db2ab9fda77a062b"
     },
     "incheon-etc": {
       "regionCode": "incheon-etc",
       "path": "data/releases/2026.10.1/regions/incheon-etc.json",
       "restaurantCount": 349,
-      "groupVerifiedCount": 235,
+      "groupVerifiedCount": 234,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "cb7382c8ec01499eb797f125595bd0cc36cb49ed64670640db743ce0d336ccd4"
+      "checksum": "980ce1bb775197a49050189f5c49f47b4f847862ee838661af016f785cd75f6f"
     },
     "gw-etc": {
       "regionCode": "gw-etc",
       "path": "data/releases/2026.10.1/regions/gw-etc.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 239,
+      "groupVerifiedCount": 237,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "7408ea153ef50b85b0f201fe092d81441a82820bc1746143995531c42f8e445e"
+      "checksum": "84076429ecf75718f4c91e558d58c395806c33b70d35442452e92c7b97fbcb2f"
     },
     "cb-all": {
       "regionCode": "cb-all",
       "path": "data/releases/2026.10.1/regions/cb-all.json",
-      "restaurantCount": 400,
+      "restaurantCount": 399,
       "groupVerifiedCount": 280,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9409ebac87c950e29d16d6a4a9ab69268f6c6afb338162c8036442529aca4011"
+      "checksum": "257c2868df1386a55011e28f857d93db528e9e62431f9506c211616342fe40e0"
     },
     "cn-etc": {
       "regionCode": "cn-etc",
       "path": "data/releases/2026.10.1/regions/cn-etc.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 247,
+      "groupVerifiedCount": 244,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "097f390b2fa07041b89593eff8f8e3e4d3202604a34d89581da97fa9046b073a"
+      "checksum": "cda8d50a1a75d768bcb04a0f94c628fbb750f048c537f098c1caf5a07310e207"
     },
     "daejeon-etc": {
       "regionCode": "daejeon-etc",
       "path": "data/releases/2026.10.1/regions/daejeon-etc.json",
-      "restaurantCount": 350,
-      "groupVerifiedCount": 264,
+      "restaurantCount": 347,
+      "groupVerifiedCount": 258,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "2b000150af1f2172230fc24079bc8a60bcb1975dfd9bc3505d1fbaa5a83697f6"
+      "checksum": "3ffa6902bd7a7dcc25302de49b7fb017cf341465613bc3b04f71898605e43b97"
     },
     "sejong": {
       "regionCode": "sejong",
       "path": "data/releases/2026.10.1/regions/sejong.json",
       "restaurantCount": 250,
-      "groupVerifiedCount": 210,
+      "groupVerifiedCount": 211,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "bbc1df4a53acdd64fa1dce6ed4a3e39b04b8b124a6d85647195630f9a29b1bc2"
+      "checksum": "41404e64bb3f329812f9929f3ec7052f93314d9544eb3967505c556c269cd108"
     },
     "jb-etc": {
       "regionCode": "jb-etc",
       "path": "data/releases/2026.10.1/regions/jb-etc.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 265,
+      "groupVerifiedCount": 263,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "d06955efd914b3163f24cf85c12b43e611cfceb6127836f7a92be19a46e6ca88"
+      "checksum": "73a23511a1171793b3995bd8471d91867ec35bf83477bee928820cd23c272ef0"
     },
     "gj-etc": {
       "regionCode": "gj-etc",
       "path": "data/releases/2026.10.1/regions/gj-etc.json",
-      "restaurantCount": 250,
-      "groupVerifiedCount": 212,
+      "restaurantCount": 249,
+      "groupVerifiedCount": 210,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "69484b8492f93e9d00662727101a476fa0ffe29143a7f27e24c6f1be64898dd1"
+      "checksum": "a0fe7948f67c5eafcffa541a4961fc8a4dbeb356f500a8f4427ceaa0421e7a84"
     },
     "jn-etc": {
       "regionCode": "jn-etc",
@@ -741,148 +741,148 @@
       "groupVerifiedCount": 203,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "10c79cb4bb06c495bbace0f5ab2e813dfa4988a976f26e3cda462594627b5dc0"
+      "checksum": "a940779e01547c1ee1478c356b541aa632fb92780878c25e20222d602b596f97"
     },
     "gb-etc": {
       "regionCode": "gb-etc",
       "path": "data/releases/2026.10.1/regions/gb-etc.json",
-      "restaurantCount": 350,
-      "groupVerifiedCount": 215,
+      "restaurantCount": 349,
+      "groupVerifiedCount": 212,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9d2435bcb86f2c3838831eb63e21a08e40c72d18c19229838ab175316f9eab7f"
+      "checksum": "bd8fe1ba0eac2a1b4c86a54f65335e25b8a300b742f930665423e4b64e19b7f7"
     },
     "daegu-etc": {
       "regionCode": "daegu-etc",
       "path": "data/releases/2026.10.1/regions/daegu-etc.json",
       "restaurantCount": 350,
-      "groupVerifiedCount": 249,
+      "groupVerifiedCount": 246,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "92e3543fee507dd617a77e7e456f16df05bce7ce7abf772ddcc4bbbaecac348f"
+      "checksum": "91fe5623f72579e2b5cd8e31589cc9384b821305a552912a68f0125baa47e17e"
     },
     "gn-etc": {
       "regionCode": "gn-etc",
       "path": "data/releases/2026.10.1/regions/gn-etc.json",
-      "restaurantCount": 400,
+      "restaurantCount": 399,
       "groupVerifiedCount": 226,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "47a7e65915009d7d34b3cba06cf59ac486dc4d4259350423f6279ff5b2a53dc7"
+      "checksum": "8592941fda2ff2f4e827e410e11c2593bcda43ec0fb81fe2f745a9d415c03009"
     },
     "busan-etc": {
       "regionCode": "busan-etc",
       "path": "data/releases/2026.10.1/regions/busan-etc.json",
       "restaurantCount": 600,
-      "groupVerifiedCount": 403,
+      "groupVerifiedCount": 401,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "7af1d2a1410a7f613cd5a137ba4c52d0d71e093c5b85cc974e4aee3bf3a4fd84"
+      "checksum": "b83b1ca14d4a0116384f46d39bbbffe24bc280976fde3ae23f9773ea78b056d7"
     },
     "ulsan": {
       "regionCode": "ulsan",
       "path": "data/releases/2026.10.1/regions/ulsan.json",
-      "restaurantCount": 400,
+      "restaurantCount": 398,
       "groupVerifiedCount": 341,
       "unverifiedCoordCount": 0,
       "updatedAt": "2026-10-19",
-      "checksum": "9f9080fef0ad45f5e2e6ea5e4a0ebee3e28b1d3f889d43fa1137a55efe8072c1"
+      "checksum": "c4b9651b9506f4af4378833f297374ed70b957675770a0e6460a3ba648c6c1fb"
     }
   },
   "searchIndexPath": "data/releases/2026.10.1/search-index.json",
   "idIndexPath": "data/releases/2026.10.1/id-index.json",
   "legacyAliasesPath": "data/releases/2026.10.1/legacy-aliases.json",
   "checksums": {
-    "data/releases/2026.10.1/regions/jn-yeosu.json": "9e582f76c0b392c290488008f5a09309e46661e16982284f8fa9dd9bc2c80700",
-    "data/releases/2026.10.1/regions/jn-suncheon.json": "32e87dc14d54e4f05855494bcc8230a3f92fc0a2ba12854b4efe3bca6867554d",
-    "data/releases/2026.10.1/regions/jn-gwangyang.json": "c16e3dd654739dbf7e48ca9c4823a02ea321220295099eef99cb4101e5e0a983",
-    "data/releases/2026.10.1/regions/jn-boseong.json": "6cd456234837c1acced4df28a7e1a0393b34139f2436588cd9b1c74744624664",
-    "data/releases/2026.10.1/regions/jn-goheung.json": "841e1f93c811a37fa7552c32c1e55f72e1a8db5d5af763714a668fbe445ff509",
-    "data/releases/2026.10.1/regions/jn-mokpo.json": "025025ba06a63bf9aa7ad0db7467490ec3630998a379c729d11c7d5dcba84ae6",
-    "data/releases/2026.10.1/regions/gj-donggu.json": "4db19777be21fea88a30898dd0492279971c9e6342d5c5298a2b0d56086736a2",
-    "data/releases/2026.10.1/regions/jb-jeonju.json": "23d2d525d5fa9c691ee29688041d5112c842f3235d71c555ae71844b413f539a",
-    "data/releases/2026.10.1/regions/jj-jeju.json": "ff5e55457b635f7a34b93eb96f11dabd56ba1afcd821ea310937276cd29b417b",
-    "data/releases/2026.10.1/regions/gw-gangneung.json": "b0d09a1cbfd77a97b66316013af904284fdd81e510790e912a8d36cc94d531e8",
-    "data/releases/2026.10.1/regions/gb-gyeongju.json": "76a89360810d80eac9e702a4f4bb257d0b590888f241e0a71f80468af8e71564",
-    "data/releases/2026.10.1/regions/seoul-jongno.json": "832073d12e0badb5c4bc685e566a48e8360d83696efaf801ee6ccd3a48bd8a3f",
-    "data/releases/2026.10.1/regions/busan-haeundae.json": "826f453ddaa9e0299d808eee5826ded909295ed2f7c2caf12264bd0746824bc8",
-    "data/releases/2026.10.1/regions/gyeonggi-suwon.json": "149f29524deb9e495e301a93186ee49e8b88f594a9fbcad737e6d67fc526d061",
-    "data/releases/2026.10.1/regions/incheon-junggu.json": "52a7830fd7b64b41ffb0dd3f597dfa618e1d5f52e3317b86ad832c6aee089323",
-    "data/releases/2026.10.1/regions/gw-chuncheon.json": "8001d21a28c988d13a56516af98cd207028cff7b2d415b9aa9cb3cd68fada3e1",
-    "data/releases/2026.10.1/regions/daejeon-yuseong.json": "2fb8e0c56dd3613938004931cda0bf216e45dc661d7c0dbaff817f6e9e9cbda6",
-    "data/releases/2026.10.1/regions/cn-gongju.json": "ae2cbd6d1451a4c853c8d6f94773e999d647523c86c4d03fadabf3fe51df6d85",
-    "data/releases/2026.10.1/regions/daegu-junggu.json": "fd1aec3a5110734e27c1b08a2e6ee7561113799a7baedf19a663940fafd44b15",
-    "data/releases/2026.10.1/regions/gn-tongyeong.json": "cf40bbe572c345e01e05ca2421c232e3fec25dfaf5806d2c7b23ae6fa0f12bb1",
-    "data/releases/2026.10.1/regions/seoul-gangnam.json": "2acd371d10bd5f2742997b166a073d73dcb59875456af2f7056453f318f35aa1",
-    "data/releases/2026.10.1/regions/seoul-seocho.json": "7f53a1caed2f13fb0d161b2a8686c11aaabc646e0ac25ce59f0947622ed40e63",
-    "data/releases/2026.10.1/regions/seoul-songpa.json": "8e1c36c8b096f59d4ecbddfa42396fdc130d4b11c4786e5d6c4bfc0670682d93",
-    "data/releases/2026.10.1/regions/seoul-gangdong.json": "c8a9b5d7c8f1e0d01422d776ce7fc52f3cdbbc15f74a4751092223d2fbefdf62",
-    "data/releases/2026.10.1/regions/seoul-mapo.json": "609bed0e3e82c348ca8982d86da2035d3401cc2907b3a69e70b5487d1b03e3c4",
-    "data/releases/2026.10.1/regions/seoul-yongsan.json": "f801dc5134ce205037e8d4c4a45c582a740f8b59fd9c4fddf708cbb2c9363b9a",
-    "data/releases/2026.10.1/regions/seoul-junggu.json": "fb93cf55b955e21dc29e494f520f70a03f9c38a1711959135225fcab17786297",
-    "data/releases/2026.10.1/regions/seoul-seongdong.json": "eda825747adf5d7b7b8c9bd3e8b3ac21640fac50ac3df3afb0072cde4eb86125",
-    "data/releases/2026.10.1/regions/seoul-gwangjin.json": "ad1511b0353c7cfe8ab25f1da0ef87e5206a7b41047c2162d3efdc220b649443",
-    "data/releases/2026.10.1/regions/seoul-dongdaemun.json": "73cf1e7818d491ccd19bab9cb5c00fcb3f4a5effc92ecdc65e420797c245203c",
-    "data/releases/2026.10.1/regions/seoul-jungnang.json": "3879d552904f60ae583560858436804dfb4dd7e17b48b0b903ce4501b8da627e",
-    "data/releases/2026.10.1/regions/seoul-seongbuk.json": "9cece02bb44cce6951ce83b745cabe1b4e083794241cd1578b0549f3cc7d74b8",
-    "data/releases/2026.10.1/regions/seoul-gangbuk.json": "4013b964dfbf5697f7a51e6e490dc6e6db9750cc73017ed0191b2c070bf92e7a",
-    "data/releases/2026.10.1/regions/seoul-dobong.json": "287e256009071d3ca4b92dd13520e69f36ebbf3b4f7152bb5239f8861443bd38",
-    "data/releases/2026.10.1/regions/seoul-nowon.json": "ff61a58057257a34db3fd435c09d57d5b70888e45e70097fa13bbbd24be90aca",
-    "data/releases/2026.10.1/regions/seoul-eunpyeong.json": "bd7c4e461060dc30b993dded59d61160dd8d2832d7c87e4a08f80e0d7ecf4cd5",
-    "data/releases/2026.10.1/regions/seoul-seodaemun.json": "b9aada61701b35809b09fbac6fdef7b12760d18982d1d2451924c97b06ce9a65",
-    "data/releases/2026.10.1/regions/seoul-yeongdeungpo.json": "f9fc3b624e8175efc423306ccc173e98893db94efcf14361f4824093c3018210",
-    "data/releases/2026.10.1/regions/seoul-dongjak.json": "e44bc4cf703cb848520565063cd1f4a4d59d48b8223d06c52c60602e04238db4",
-    "data/releases/2026.10.1/regions/seoul-gwanak.json": "eec4c7b6e6bc98ea698fa12305812495e7106b1f8a9bd68db58c8bf946d58858",
-    "data/releases/2026.10.1/regions/seoul-guro.json": "808bd3a3a919c36552a1962d4b7ce035ef4ff85df7c945761cbe98cd1442cfc4",
-    "data/releases/2026.10.1/regions/seoul-geumcheon.json": "07620f0c0941c700bbc0455623e0f7f143b042b5347f5221d3be8d033b267350",
-    "data/releases/2026.10.1/regions/seoul-yangcheon.json": "d3b279feda6d03effefbd1136041821e464a324bcd599bb52f86dc17a07f69a6",
-    "data/releases/2026.10.1/regions/seoul-gangseo.json": "cf77c30e50e5c80cddc7437dd2f7d3d743f3bac1c0c06ee5cb31291c2fe1ff54",
-    "data/releases/2026.10.1/regions/gyeonggi-seongnam.json": "9d475ff48c40cabc5e434d60fd258a45c8643d6358b19eaae75e36849f1c5698",
-    "data/releases/2026.10.1/regions/gyeonggi-goyang.json": "2ce0bd14460f55ec728cd91ab2df92943667b507b83102c1171283530907464c",
-    "data/releases/2026.10.1/regions/gyeonggi-bucheon.json": "f1c41f54c6a660e05e231298b2a3ff04d48545ebd6b799e24a74749a6f6e9683",
-    "data/releases/2026.10.1/regions/gyeonggi-anyang.json": "b420837530955f1501ef34a4b2b6a133418f8baeacdb065d1f4585812c6c3061",
-    "data/releases/2026.10.1/regions/gyeonggi-ansan.json": "b69b37cc68b18c20beb80ba23d8c509dfbc30c500c7f4589adb087b85a72294d",
-    "data/releases/2026.10.1/regions/gyeonggi-hwaseong.json": "494d2021bb05e19568496eabb13540510f47fe69f038a902d77cae22cc61e621",
-    "data/releases/2026.10.1/regions/gyeonggi-pyeongtaek.json": "451e2f4867b77e6c489942f56aa234dddb433661258e9161e6f83886e5c8c971",
-    "data/releases/2026.10.1/regions/gyeonggi-siheung.json": "35c9e2f4a98a2d3907662bc21dce48ab38cf6c5aa523e000558d7f79845a349e",
-    "data/releases/2026.10.1/regions/gyeonggi-paju.json": "ec8af179608f4c6d33db300c37ffb52b7c65ae187ec8c017b6a2d33f7ff6d2b2",
-    "data/releases/2026.10.1/regions/gyeonggi-gimpo.json": "10a0769a04128fd8c869ffd7d40f80fe357c81d8be6b4762f562a1fc95dedd11",
-    "data/releases/2026.10.1/regions/gyeonggi-uijeongbu.json": "526da4817322c2dadce0d68d8f5b4aa8b3d6243c1dce504cbf9c045d545fc6ed",
-    "data/releases/2026.10.1/regions/gyeonggi-namyangju.json": "455d91310534e16cbdf3b4fafa1336fe58226e695da2d8c2f0245264397b9449",
-    "data/releases/2026.10.1/regions/gyeonggi-gwangju.json": "04ee3b44b91a939a94039526db0c3e4ff3409b4bc52f22dbfe1be0477154b237",
-    "data/releases/2026.10.1/regions/gyeonggi-hanam.json": "2e11965f2b671e84681214424c44d95e529e51684ddb80b5c4d62dd371d0aa68",
-    "data/releases/2026.10.1/regions/gyeonggi-gwangmyeong.json": "4be4a291565e60b2b9536b18dd9f20fe5fa2fdeadc01ad454d2060887e38d611",
-    "data/releases/2026.10.1/regions/gyeonggi-gunpo.json": "17b47e160a0fae06ae384e265c7ab46dedd7442162c04785187e65188304023e",
-    "data/releases/2026.10.1/regions/gyeonggi-yangju.json": "c19f6e375f7db3775c359eb7db53b82cc2481111e00bc54e0269f07548fb6d67",
-    "data/releases/2026.10.1/regions/gyeonggi-osan.json": "cfaa1b2e4c10a2db6a2df448b291a6c48ffe0b17cedb088345f3074fb371ffdf",
-    "data/releases/2026.10.1/regions/gyeonggi-icheon.json": "8440d1334194afc0bc5fcdd33d52bbe29b940c2c2ed648a30df177972f15146a",
-    "data/releases/2026.10.1/regions/gyeonggi-anseong.json": "ca548e34f88668c963bcfb510ca3d17791ff5f1fb5a26061e153cf40d3e71cab",
-    "data/releases/2026.10.1/regions/gyeonggi-guri.json": "308a4477455d544f9cf4768107180e70361b0870a6e975a539284bea05bf3244",
-    "data/releases/2026.10.1/regions/gyeonggi-uiwang.json": "2c1f0216f65dd6bbabb2ba5fe4bfb6f5ca84b5146f9c3f7b3bb0a7aaa7470a42",
-    "data/releases/2026.10.1/regions/gyeonggi-pocheon.json": "a77461893893d94ce7bb7b8f35f8996d4ac0db4e92506f30889f28a32bb529e4",
-    "data/releases/2026.10.1/regions/gyeonggi-yangpyeong.json": "fc525cfe9835ccde9d7fd2161a9fc5b8395d68bd55781d21b1066ca5440d9787",
-    "data/releases/2026.10.1/regions/gyeonggi-yeoju.json": "5fdcdb4f95473332e8ad429c09df124f00bbbe04c9df52b9a18bc9f50c74e312",
-    "data/releases/2026.10.1/regions/gyeonggi-dongducheon.json": "5ca74172d7fa14a4d9698b4693455f492a32cc002e05e3bc908be06e8bc0fbbd",
-    "data/releases/2026.10.1/regions/gyeonggi-gwacheon.json": "9a296a7127157b34cc6bf78ebd425312b6101967ca612181a2a038587c860803",
-    "data/releases/2026.10.1/regions/gyeonggi-gapyeong.json": "d0f1e5a095d539f4de4d619bd9c0446d63262f15b2ca04e371a417a29dbca28d",
-    "data/releases/2026.10.1/regions/gyeonggi-yeoncheon.json": "294fa7e347801b279849a07b2f4dcb7a1532bf7732181927b59cbf2d6b0b8250",
-    "data/releases/2026.10.1/regions/incheon-etc.json": "cb7382c8ec01499eb797f125595bd0cc36cb49ed64670640db743ce0d336ccd4",
-    "data/releases/2026.10.1/regions/gw-etc.json": "7408ea153ef50b85b0f201fe092d81441a82820bc1746143995531c42f8e445e",
-    "data/releases/2026.10.1/regions/cb-all.json": "9409ebac87c950e29d16d6a4a9ab69268f6c6afb338162c8036442529aca4011",
-    "data/releases/2026.10.1/regions/cn-etc.json": "097f390b2fa07041b89593eff8f8e3e4d3202604a34d89581da97fa9046b073a",
-    "data/releases/2026.10.1/regions/daejeon-etc.json": "2b000150af1f2172230fc24079bc8a60bcb1975dfd9bc3505d1fbaa5a83697f6",
-    "data/releases/2026.10.1/regions/sejong.json": "bbc1df4a53acdd64fa1dce6ed4a3e39b04b8b124a6d85647195630f9a29b1bc2",
-    "data/releases/2026.10.1/regions/jb-etc.json": "d06955efd914b3163f24cf85c12b43e611cfceb6127836f7a92be19a46e6ca88",
-    "data/releases/2026.10.1/regions/gj-etc.json": "69484b8492f93e9d00662727101a476fa0ffe29143a7f27e24c6f1be64898dd1",
-    "data/releases/2026.10.1/regions/jn-etc.json": "10c79cb4bb06c495bbace0f5ab2e813dfa4988a976f26e3cda462594627b5dc0",
-    "data/releases/2026.10.1/regions/gb-etc.json": "9d2435bcb86f2c3838831eb63e21a08e40c72d18c19229838ab175316f9eab7f",
-    "data/releases/2026.10.1/regions/daegu-etc.json": "92e3543fee507dd617a77e7e456f16df05bce7ce7abf772ddcc4bbbaecac348f",
-    "data/releases/2026.10.1/regions/gn-etc.json": "47a7e65915009d7d34b3cba06cf59ac486dc4d4259350423f6279ff5b2a53dc7",
-    "data/releases/2026.10.1/regions/busan-etc.json": "7af1d2a1410a7f613cd5a137ba4c52d0d71e093c5b85cc974e4aee3bf3a4fd84",
-    "data/releases/2026.10.1/regions/ulsan.json": "9f9080fef0ad45f5e2e6ea5e4a0ebee3e28b1d3f889d43fa1137a55efe8072c1",
-    "data/releases/2026.10.1/regions.json": "f72073a0b0c9d96e6f9d7f2c4045e298b83d83e79e757d629380c53788eaa722",
-    "data/releases/2026.10.1/search-index.json": "0322a330b0dd9ca703a31f36820115f5684884466bd82368954e1e125524bd90",
-    "data/releases/2026.10.1/id-index.json": "ae0c09e83b5d46511407439e64cbfdfb779101a86f98473494501fededf7298f",
+    "data/releases/2026.10.1/regions/jn-yeosu.json": "12920ce9c3e25112628fc78b93fbeedfcd983c67088f0fb197db0cbcd8ec46d6",
+    "data/releases/2026.10.1/regions/jn-suncheon.json": "00ba8ac25004ecae980e0c5d23512a2555ec827012aa26480ddf9995de424d8a",
+    "data/releases/2026.10.1/regions/jn-gwangyang.json": "bdb43cf9969c58a30dec8a53de11a8926a0f9a7258c54da8e415def310abba62",
+    "data/releases/2026.10.1/regions/jn-boseong.json": "14abdcf691f4e36c43c68020ac144ee9a9b6cc69ea74c6528080db04d2bf4742",
+    "data/releases/2026.10.1/regions/jn-goheung.json": "ef0ec2368ca5d5d64e5fb549711f18efcdd043f1b3bd00c6fd06215c828e02c6",
+    "data/releases/2026.10.1/regions/jn-mokpo.json": "bc1b4cb70b773aea3047195b74746f388047024f529b672c1cafd3da93081df7",
+    "data/releases/2026.10.1/regions/gj-donggu.json": "3e11b20866a02ca3c96303b2fc01003adc3ea87e4de6b141d12fea033cba8f64",
+    "data/releases/2026.10.1/regions/jb-jeonju.json": "0041cd6d8e8a26ba30a4693aab6a359e6bef99bdd1ab02d7e071a39d51305e96",
+    "data/releases/2026.10.1/regions/jj-jeju.json": "e9368231c47a0dbab378a98a3ba2704b9c123667cffc5bc73b7509c76673bf26",
+    "data/releases/2026.10.1/regions/gw-gangneung.json": "19bb78ad6d139bfff38950ccc2e4198aeaff520ea037abc556c34c85b2f749fc",
+    "data/releases/2026.10.1/regions/gb-gyeongju.json": "b427a8e395cbc41f12007c5cf71358e245db1a0e532462633efa70ec3a62336d",
+    "data/releases/2026.10.1/regions/seoul-jongno.json": "fbe0581c8826005e87b3672ae76b85aac01a8497ba9ce4b62ded9a9987c84cc8",
+    "data/releases/2026.10.1/regions/busan-haeundae.json": "c88985b3a256f934c91be43f8f3f855970ce5eb891fecb82c7f14a74fc0860c8",
+    "data/releases/2026.10.1/regions/gyeonggi-suwon.json": "1aa2a7dff26899e9fbbaaf1647de1f59d332c3ab739a7cf6300805c94d7aa3e9",
+    "data/releases/2026.10.1/regions/incheon-junggu.json": "ec0ed6c8a38b241156febc04b966a5d93460125b593a7ef4978cd7ecc6cdd0b3",
+    "data/releases/2026.10.1/regions/gw-chuncheon.json": "9c5a016e41dd61a87333423e740d2914ee940607321799a721d05aaeda939d25",
+    "data/releases/2026.10.1/regions/daejeon-yuseong.json": "01f495d44e8d3d4613fbda1d1c2d45d574f160600406526e0ff88af8cb6ddd9d",
+    "data/releases/2026.10.1/regions/cn-gongju.json": "d0a718bd349f841e1e958c83a4c7a12b5088ff3c4e2d6823df703b8860a8cb7f",
+    "data/releases/2026.10.1/regions/daegu-junggu.json": "c1774df3810cf433bf9672b6d72d1dd5b05776394f1f5b29c55098331fcd45e7",
+    "data/releases/2026.10.1/regions/gn-tongyeong.json": "f1989b3e292e23ccaa2de4ac2faadcc9bac2062549bf9b038438e988a27a5e03",
+    "data/releases/2026.10.1/regions/seoul-gangnam.json": "02404740282c99e46aed5fe805f077500ae1daa6a17f90be715ccb546d208781",
+    "data/releases/2026.10.1/regions/seoul-seocho.json": "3bd5cf2ca78c2f72be1ee16e820a8dc47285bae3702c53ee93dd71f5fe083f7e",
+    "data/releases/2026.10.1/regions/seoul-songpa.json": "c36f24339bceab304fe54d81d61f2e6813b35822073b47d6a2c1207df4dcffd0",
+    "data/releases/2026.10.1/regions/seoul-gangdong.json": "d94544e9837d30602284af4a7a4cc16fea2d3c44757dbdd73b6c0a88bec14ccd",
+    "data/releases/2026.10.1/regions/seoul-mapo.json": "294c6ffd7791cf93012d815d357f71a7d9a350b558c567f8455cfd75c5580d0a",
+    "data/releases/2026.10.1/regions/seoul-yongsan.json": "f00a405edc1857f64e07112c54c702e6ddb5d602f6d6af64ea29707ccf0eafde",
+    "data/releases/2026.10.1/regions/seoul-junggu.json": "7936b7038a8701bb9f98fa5c680bb76566e533cd7f9f5f0898beeef48234b3d6",
+    "data/releases/2026.10.1/regions/seoul-seongdong.json": "423870b8f85270181df2d715e5a10ba3237071a548015f28a766749f9c45ec4d",
+    "data/releases/2026.10.1/regions/seoul-gwangjin.json": "e2aeac016c0d4435e02827c979a6054789b0bf80c077b7d763e6345ff1a6df5c",
+    "data/releases/2026.10.1/regions/seoul-dongdaemun.json": "f19eb5dada4da9ffa8828eab14994536857d1cdc0ed7d48b4883c682cc49cd5c",
+    "data/releases/2026.10.1/regions/seoul-jungnang.json": "a04596f6aa8bc6a81f7b8cd36d2d5326f7886799d0dfbdd594f2169a96c145df",
+    "data/releases/2026.10.1/regions/seoul-seongbuk.json": "ba9defc61ee4397931909dc66188a673825ac5907e9822655da3195184164e28",
+    "data/releases/2026.10.1/regions/seoul-gangbuk.json": "4b6ed01bd976e23a53d407da6e7cf3a74b342140a3b817d44ba024b3f946a281",
+    "data/releases/2026.10.1/regions/seoul-dobong.json": "7377f373a9216ed0ea22b5e43b59cff336641ace6269d804f669858cbc4a84ba",
+    "data/releases/2026.10.1/regions/seoul-nowon.json": "e7279bcc38aca06f10437b959ff1bfefeb0d526337040cb28dbbdfed8424e3fa",
+    "data/releases/2026.10.1/regions/seoul-eunpyeong.json": "4457c4d4fc36f5e9e18ad7f652ab778a20c16993078293644845372adaa32dfb",
+    "data/releases/2026.10.1/regions/seoul-seodaemun.json": "17ea64e9f00f3be90363e6a39dffaa75f4d8928af2cee6999b73bb4001c17726",
+    "data/releases/2026.10.1/regions/seoul-yeongdeungpo.json": "06e27b5defc694be782cfb0e99080282d9ca7b3f10c2567b0fe62ae983eea7b3",
+    "data/releases/2026.10.1/regions/seoul-dongjak.json": "a904504ab38e3d57fe0453f0c28d9288547a4d9b88339760b506110ad4e928a9",
+    "data/releases/2026.10.1/regions/seoul-gwanak.json": "692f21cced4e18c86ff26c70727ffe3b8c4d0a3bfbc9a02f0d5dbcc9575b056c",
+    "data/releases/2026.10.1/regions/seoul-guro.json": "09037bf1ccddb2c1086d3ab349523c859acebe94280fd2d43c8b551e790d184a",
+    "data/releases/2026.10.1/regions/seoul-geumcheon.json": "b78940326d4fd6fa651cf10b166ddff015828e0ca3775eefd80039d3972350ae",
+    "data/releases/2026.10.1/regions/seoul-yangcheon.json": "5b26b14224311060f770da7856f260558749e157c6ecc1d866e5febd5ae190d2",
+    "data/releases/2026.10.1/regions/seoul-gangseo.json": "fb7e74e2a8115db2a2062ee438544252ec7e1b69e0604dbadd279508e4f5b4c0",
+    "data/releases/2026.10.1/regions/gyeonggi-seongnam.json": "8c4f2dc54f5ce2b27048292aead8b896fc6351b15b38bf7af4550282a636883d",
+    "data/releases/2026.10.1/regions/gyeonggi-goyang.json": "3d5a6282b940054040b4e0ad48b44998a2bb34f1637396b8ddbc6040c83c2fe0",
+    "data/releases/2026.10.1/regions/gyeonggi-bucheon.json": "b9472840b65d71a44baff5cdb1df0e107a5d7cf132e8ca45347018bd85938211",
+    "data/releases/2026.10.1/regions/gyeonggi-anyang.json": "6c506ecb4f23e91cd45b0ea628669e2981d221fb7377675e016d34d73cf40c31",
+    "data/releases/2026.10.1/regions/gyeonggi-ansan.json": "b91d7c4d5ec615628affd8c2fc14c5a74ace9d518596aa74b8a9a67a35f1a977",
+    "data/releases/2026.10.1/regions/gyeonggi-hwaseong.json": "55bcbadc1a18c842a0083429a8a17a402efb41e60abd687f1453ea797ae2fb86",
+    "data/releases/2026.10.1/regions/gyeonggi-pyeongtaek.json": "35a8581802ab32f7c4571a2d475799a79d869b2783786f0b623b17abf1715fbf",
+    "data/releases/2026.10.1/regions/gyeonggi-siheung.json": "11b0b9cbede8650ff97d0961a75eca12767fa1216d792dc7f99bd611358300dc",
+    "data/releases/2026.10.1/regions/gyeonggi-paju.json": "03a7807a4f5eec2d53ce553f34a2cc353c3e78736f99a2337d226b8f05dc4cd0",
+    "data/releases/2026.10.1/regions/gyeonggi-gimpo.json": "b2916473c98c1c9192c71bfbc4c3a529e0dc3c2d338e44d7d859c5d0318e9081",
+    "data/releases/2026.10.1/regions/gyeonggi-uijeongbu.json": "8cf154ac441d15b3bf3a2dc47880e52406d5abdd0ebac11f34d9a51f6e7ccd2e",
+    "data/releases/2026.10.1/regions/gyeonggi-namyangju.json": "f5cc96887fe55415f4bcc5425f0171a59d57f9563b309e58eb6a8e0f79ed9baf",
+    "data/releases/2026.10.1/regions/gyeonggi-gwangju.json": "2b267f562cf1166862b17fd2774e5812e086adfa3f56128a984630e2f64249bf",
+    "data/releases/2026.10.1/regions/gyeonggi-hanam.json": "c8b194644a08cb2b5acf1ba030784ae44c7e258b031a30a6c356c06de6a8778d",
+    "data/releases/2026.10.1/regions/gyeonggi-gwangmyeong.json": "f3344726dc20e6f3b459cdcf986837e40935fe5dc26bfd3c62391881d8a1dd98",
+    "data/releases/2026.10.1/regions/gyeonggi-gunpo.json": "588111a86afdd741618dd0655f773e7f216e8738ee70fabefc897cc0457e0bdf",
+    "data/releases/2026.10.1/regions/gyeonggi-yangju.json": "030aaf0d5f5f80a8fb0f30bd5da8d72889d0ff83a6e413d344c6a0d39d5528d1",
+    "data/releases/2026.10.1/regions/gyeonggi-osan.json": "657c15434321fc747e30f6434c80deb34122f32ec3ab73f5782d8852be09b5c2",
+    "data/releases/2026.10.1/regions/gyeonggi-icheon.json": "d5be2e3bc266a24ddf134c4610e29fd2609ff65387a115479cf815a6b47efe5c",
+    "data/releases/2026.10.1/regions/gyeonggi-anseong.json": "5b1f20a715e110afeb78dcc68722ca68866a075e03fa71b0d947e4475046e805",
+    "data/releases/2026.10.1/regions/gyeonggi-guri.json": "9ac0808c8185a7eebefe665fa07f6e92fc2fd02c9f9bdc9e789c9e4a4318b18a",
+    "data/releases/2026.10.1/regions/gyeonggi-uiwang.json": "65cfb256eebeedb9b583cc5abd5dd23bb96da1cd276ce3c3e70dc62170ca3939",
+    "data/releases/2026.10.1/regions/gyeonggi-pocheon.json": "3b88b5c4f82647d5404196587bc5b45a8bd2ad50b046f66cf6dc3e90c6503359",
+    "data/releases/2026.10.1/regions/gyeonggi-yangpyeong.json": "a4fc22defc81066c88436f106f1ff13d9ef5a254ea6f60cc059f354c3318673a",
+    "data/releases/2026.10.1/regions/gyeonggi-yeoju.json": "733a42b8b27e8c1bed5b70566431ef2506af4c8182330a0aca15011b52c3c432",
+    "data/releases/2026.10.1/regions/gyeonggi-dongducheon.json": "06c8499b10d594073894dae4e74856ef50ff263906356e3e97cb1b8a79b7896f",
+    "data/releases/2026.10.1/regions/gyeonggi-gwacheon.json": "d195991c3c24647ac675f7f61213e059e75472638cbe4de72754dd0fe5bc5e00",
+    "data/releases/2026.10.1/regions/gyeonggi-gapyeong.json": "94a7582512a837936d87c13cbf4f7219524ac9a5ac321d4fb099891b4cf0e7d7",
+    "data/releases/2026.10.1/regions/gyeonggi-yeoncheon.json": "472af02d4839286e766b1fcc866d7e88b0892ff65758f147db2ab9fda77a062b",
+    "data/releases/2026.10.1/regions/incheon-etc.json": "980ce1bb775197a49050189f5c49f47b4f847862ee838661af016f785cd75f6f",
+    "data/releases/2026.10.1/regions/gw-etc.json": "84076429ecf75718f4c91e558d58c395806c33b70d35442452e92c7b97fbcb2f",
+    "data/releases/2026.10.1/regions/cb-all.json": "257c2868df1386a55011e28f857d93db528e9e62431f9506c211616342fe40e0",
+    "data/releases/2026.10.1/regions/cn-etc.json": "cda8d50a1a75d768bcb04a0f94c628fbb750f048c537f098c1caf5a07310e207",
+    "data/releases/2026.10.1/regions/daejeon-etc.json": "3ffa6902bd7a7dcc25302de49b7fb017cf341465613bc3b04f71898605e43b97",
+    "data/releases/2026.10.1/regions/sejong.json": "41404e64bb3f329812f9929f3ec7052f93314d9544eb3967505c556c269cd108",
+    "data/releases/2026.10.1/regions/jb-etc.json": "73a23511a1171793b3995bd8471d91867ec35bf83477bee928820cd23c272ef0",
+    "data/releases/2026.10.1/regions/gj-etc.json": "a0fe7948f67c5eafcffa541a4961fc8a4dbeb356f500a8f4427ceaa0421e7a84",
+    "data/releases/2026.10.1/regions/jn-etc.json": "a940779e01547c1ee1478c356b541aa632fb92780878c25e20222d602b596f97",
+    "data/releases/2026.10.1/regions/gb-etc.json": "bd8fe1ba0eac2a1b4c86a54f65335e25b8a300b742f930665423e4b64e19b7f7",
+    "data/releases/2026.10.1/regions/daegu-etc.json": "91fe5623f72579e2b5cd8e31589cc9384b821305a552912a68f0125baa47e17e",
+    "data/releases/2026.10.1/regions/gn-etc.json": "8592941fda2ff2f4e827e410e11c2593bcda43ec0fb81fe2f745a9d415c03009",
+    "data/releases/2026.10.1/regions/busan-etc.json": "b83b1ca14d4a0116384f46d39bbbffe24bc280976fde3ae23f9773ea78b056d7",
+    "data/releases/2026.10.1/regions/ulsan.json": "c4b9651b9506f4af4378833f297374ed70b957675770a0e6460a3ba648c6c1fb",
+    "data/releases/2026.10.1/regions.json": "d1653646f1bc252be5406cf6ddcfa7b97ace3591cdf033816919fd1c672b6155",
+    "data/releases/2026.10.1/search-index.json": "79c6c6898739222bd8ed05d294cdd0a3ac0629140c433573ddbd0435494aa2a2",
+    "data/releases/2026.10.1/id-index.json": "b8bb0c630bb34a760288b2a7506290124efd2a2f049a202caecaf441f0984c0c",
     "data/releases/2026.10.1/legacy-aliases.json": "51eb46a982437618ff0cb96766e6f54b815ed152cc49deeaec32a6e179fae5d3"
   },
   "changeSummary": "기존 여수(70)·순천(75)·광양(21) 총 166개 식당을 영구 ID(ysk-r-*) 및 schemaVersion 2 지역 분할 구조로 이전"
