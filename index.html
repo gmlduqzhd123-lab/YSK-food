@@ -154,7 +154,7 @@
         <!-- 단체 식사 조건 (학교·선수단 모드에서만 보임 - FR03): 실제 자료로 확인 가능한 조건만 -->
         <div class="group-criteria-bar" id="group-criteria-bar" role="region" aria-label="단체 식사 조건" hidden>
             <div class="gc-grid">
-                <label class="gc-field">총 인원 <input type="number" id="gc-students" min="0" max="2000" inputmode="numeric" placeholder="명"></label>
+                <label class="gc-field">학생·선수 <input type="number" id="gc-students" min="0" max="2000" inputmode="numeric" placeholder="명"></label>
                 <label class="gc-field budget">1인 예산 <input type="number" id="gc-budget" min="0" step="1000" inputmode="numeric" placeholder="원 (예: 12000)"></label>
                 <div class="gc-chips" role="group" aria-label="식사 시간">
                     <span class="gc-label">식사</span>
@@ -169,8 +169,19 @@
                     <button type="button" class="gc-chip" data-need="lunchboxRequired" aria-pressed="false">포장</button>
                     <button type="button" class="gc-chip" data-need="reservationRequired" aria-pressed="false">예약</button>
                 </div>
+                <!-- 문의 문구·비교표 인쇄에 들어가는 방문일·시간·인솔 인원·버스 대수 (필요할 때 펼침) -->
+                <details class="gc-more" id="gc-more">
+                    <summary>📅 방문일·시간·인솔·버스</summary>
+                    <div class="gc-more-fields">
+                        <label class="gc-field">방문일 <input type="date" id="gc-visit-date"></label>
+                        <label class="gc-field">시작 <input type="time" id="gc-start-time" step="600"></label>
+                        <label class="gc-field">끝 <input type="time" id="gc-end-time" step="600"></label>
+                        <label class="gc-field">인솔·지도자 <input type="number" id="gc-staff" min="0" max="300" inputmode="numeric" placeholder="명"></label>
+                        <label class="gc-field">버스 <input type="number" id="gc-buses" min="0" max="50" inputmode="numeric" placeholder="대"></label>
+                    </div>
+                </details>
                 <button type="button" class="gc-reset-btn" id="gc-reset-btn">조건 초기화</button>
-                <p class="gc-hint">좌석 수·대형버스 주차는 자료가 없어 식당 상세에서 '전화 확인'으로 안내합니다.</p>
+                <p class="gc-hint">방문일·시간·인솔·버스는 문의 문구와 비교표 인쇄에 들어가고, 시간을 넣으면 그 시간에 영업하는지도 함께 봅니다. 좌석 수·대형버스 주차는 자료가 없어 식당 상세에서 '전화 확인'으로 안내합니다.</p>
             </div>
         </div>
 
@@ -213,6 +224,8 @@
         </div>
         <span class="filter-divider" aria-hidden="true"></span>
         <div class="filter-group" id="category-group" role="group" aria-label="종류 선택"></div>
+        <!-- 휴대폰: 필터를 아래에서 올라오는 창으로 열 때의 제목줄 (화면에서는 맨 위에 보임) -->
+        <div class="filter-sheet-head"><strong>지역·종류·영업 중 필터</strong><button type="button" class="setup-close" id="filter-close" aria-label="필터 닫기">✕</button></div>
     </div>
     <!-- 권역 선택 시 하위 시·군·구 1탭 칩 바 (#5) -->
     <div class="subregion-bar" id="subregion-bar" role="group" aria-label="하위 시·군·구 빠른 선택" hidden></div>
@@ -307,6 +320,9 @@
                 if (el) el.addEventListener('click', function () { setOpen(setupBtn, 'setup-open', false); });
             });
             filterBtn.addEventListener('click', function () { toggle(filterBtn, 'filters-open'); });
+            // 필터 창: 닫기·바깥(어두운 배경) 누르면 닫는다
+            document.getElementById('filter-close').addEventListener('click', function () { setOpen(filterBtn, 'filters-open', false); });
+            document.getElementById('setup-backdrop').addEventListener('click', function () { setOpen(filterBtn, 'filters-open', false); });
 
             // 자료 안내 한 줄은 누르면 전체 문구가 펼쳐진다
             var banner = document.getElementById('dataset-status-banner');

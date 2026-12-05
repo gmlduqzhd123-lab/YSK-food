@@ -189,7 +189,8 @@ export function createPlaceActionButtons(place, handlers = {}, state = {}) {
     const primaryAct = makeTelLink(true) || makeRouteLink(true);
     if (primaryAct) primaryRow.appendChild(primaryAct);
     primaryRow.appendChild(makeCompareBtn());
-    const infoBtn = makeInfoBtn();
+    // 휴대폰은 카드를 누르면 상세가 열리므로 '단체·상세' 버튼을 뺀다
+    const infoBtn = handlers.hideInfo ? null : makeInfoBtn();
     if (infoBtn) primaryRow.appendChild(infoBtn);
     primaryRow.appendChild(makeFavBtn(true));
 
@@ -331,10 +332,18 @@ export function renderPlaceDetailContent(place, sources = [], handlers = {}) {
     policyDescription: '최근 12개월 내 운영자 검토를 마친 실제 단체 방문 3건 이상 · 서로 다른 방문일 2일 이상 기준'
   };
 
-  // 상단 요약 헤더
+  // 상단 요약 헤더 (식당 이름은 창 제목에 있으므로 여기서는 가격·영업시간을 먼저 보여 준다)
   const header = el('div', 'detail-head');
-  const title = el('h3', 'detail-title', place.name);
-  header.appendChild(title);
+  const keyFacts = el('div', 'detail-key-facts');
+  keyFacts.appendChild(el('span', 'detail-price', `💰 ${place.price || '가격 미확인'}`));
+  const hoursText = formatHoursSummary(place);
+  if (hoursText) {
+    const hoursSpan = el('span', 'detail-hours', hoursText);
+    const openBadge = createOpenStatusBadge(place);
+    if (openBadge) hoursSpan.appendChild(openBadge);
+    keyFacts.appendChild(hoursSpan);
+  }
+  header.appendChild(keyFacts);
 
   const addrRow = el('div', 'detail-addr-row');
   const subMeta = el(
@@ -367,8 +376,9 @@ export function renderPlaceDetailContent(place, sources = [], handlers = {}) {
   }
   header.appendChild(addrRow);
 
+  // 정보가 없는 배지('단체 조건 미설정', '이용 사례 미등록')는 숨긴다
   const badgeRow = el('div', 'detail-badges');
-  badgeRow.appendChild(createGroupMatchBadge(place.groupMatch));
+  if (place.groupMatch && place.groupMatch.status !== 'unset') badgeRow.appendChild(createGroupMatchBadge(place.groupMatch));
   const kidBadge = createKidFriendlyBadge(place);
   if (kidBadge) badgeRow.appendChild(kidBadge);
   for (const fb of createConfirmedFacilityBadges(place, { maxCount: 5 })) {
@@ -381,12 +391,9 @@ export function renderPlaceDetailContent(place, sources = [], handlers = {}) {
   );
   badgeRow.appendChild(freshBadge);
 
-  const visitBadge = el(
-    'span',
-    `badge ${visitSummary.hasRepeatVisitBadge ? 'visit-repeat' : 'visit-none'}`,
-    visitSummary.badgeLabel
-  );
-  badgeRow.appendChild(visitBadge);
+  if (visitSummary.hasRepeatVisitBadge || visitSummary.totalVerifiedVisits > 0) {
+    badgeRow.appendChild(el('span', `badge ${visitSummary.hasRepeatVisitBadge ? 'visit-repeat' : 'visit-none'}`, visitSummary.badgeLabel));
+  }
   header.appendChild(badgeRow);
 
   // 상세 모달 상단 빠른 액션 (길찾기·카카오 상세·전화·저장·비교·공유)
@@ -407,11 +414,10 @@ export function renderPlaceDetailContent(place, sources = [], handlers = {}) {
   container.appendChild(header);
 
   // 예약 확정 아님 주의 문구(FR03, AC10)
-  const disclaimer = el(
-    'div',
-    'detail-notice',
-    '⚠️ 표시된 단체 수용·영업시간 정보는 일반 참고 자료이며, 특정 행사 날짜의 빈자리나 예약 확정을 뜻하지 않습니다. 식당과 직접 문의 후 내 행사에 확인 내역을 기록하세요.'
-  );
+  // 한 줄로 접어 두고 누르면 전체 안내를 펼친다
+  const disclaimer = el('details', 'detail-notice detail-notice-fold');
+  disclaimer.appendChild(el('summary', '', '⚠️ 참고 자료입니다 — 예약 확정이 아니에요'));
+  disclaimer.appendChild(el('p', '', '표시된 단체 수용·영업시간 정보는 일반 참고 자료이며, 특정 행사 날짜의 빈자리나 예약 확정을 뜻하지 않습니다. 식당과 직접 문의 후 내 행사에 확인 내역을 기록하세요.'));
   container.appendChild(disclaimer);
 
   // 1) 단체 수용·버스·시설 조건 표(FR03, #4: 확인된 항목 우선 표시 + 미확인 항목 접기)
@@ -596,51 +602,71 @@ export function renderCandidateComparisonContent(places = [], criteria = {}, han
   );
   wrap.appendChild(headNote);
 
-  const cardsWrap = el('div', 'compare-cards');
-  for (const p of limited) {
-    const card = el('div', 'compare-card');
+  // 항목이 행, 식당이 열인 비교표 (휴대폰은 옆으로 넘겨 본다)
+  const fieldsOf = p => {
     const gp = p.groupProfile || {};
     const freshness = evaluateDataFreshness(gp.checkedAt);
-    const titleRow = el('div', 'compare-card-head');
-    titleRow.appendChild(el('strong', '', `${p.name} (${p.city || p.regionCode})`));
-    const rmBtn = el('button', 'link sub', '제외');
-    rmBtn.type = 'button';
-    rmBtn.addEventListener('click', () => handlers.onRemoveCompare?.(p.id));
-    titleRow.appendChild(rmBtn);
-    card.appendChild(titleRow);
-
-    card.appendChild(createGroupMatchBadge(p.groupMatch));
-
-    const fields = [
-      ['직선거리', p.straightDistanceLabel || '거리 미확인'],
+    const seatTypes = gp.seatTypes || [];
+    return [
+      ['1인 가격', p.price || '가격 미확인'],
+      ['영업시간', String(formatHoursSummary(p) || '미확인').replace(/^🕒\s*/, '')],
       ['대표 메뉴', p.menu || '미확인'],
+      ['단체석', gp.availability === 'yes' ? `있음${seatTypes.includes('룸') ? ' · 룸' : ''} (인원은 전화 확인)` : '미확인'],
       ['동시 수용 인원', gp.simultaneousCapacity !== null && gp.simultaneousCapacity !== undefined ? `${gp.simultaneousCapacity}명` : '미확인'],
       ['교대 식사', gp.mealWaves?.availability === 'yes' ? '가능' : gp.mealWaves?.availability === 'no' ? '불가' : '미확인'],
       ['버스 주차·승하차', gp.parking?.busParkingSpaces !== null && gp.parking?.busParkingSpaces !== undefined ? `주차 ${gp.parking.busParkingSpaces}대` : gp.parking?.dropoff === 'yes' ? '승하차 가능' : '미확인'],
-      ['영업시간', formatHoursSummary(p) || '미확인'],
+      ['직선거리', p.straightDistanceLabel || '기준점 없음'],
+      ['전화', p.phone || '미확인'],
       ['이용 사례', p.visitSummary?.badgeLabel || '이용 사례 미등록'],
       ['자료 확인일', freshness.label],
-      ['미확인 항목', (p.groupMatch?.unverifiedReasons || []).join(', ') || '필수 미확인 없음']
+      ['미확인 필수 항목', (p.groupMatch?.unverifiedReasons || []).join(', ') || '없음']
     ];
-
-    const dl = el('div', 'compare-fields');
-    for (const [k, v] of fields) {
-      const row = el('div', 'compare-row');
-      row.appendChild(el('span', 'cmp-k', k));
-      row.appendChild(el('span', 'cmp-v', v));
-      dl.appendChild(row);
+  };
+  const scroller = el('div', 'compare-table-wrap');
+  const table = el('table', 'compare-table');
+  const thead = el('thead');
+  const headRow = el('tr');
+  headRow.appendChild(el('th', 'cmp-corner', '항목'));
+  for (const p of limited) {
+    const th = el('th', 'cmp-place');
+    th.appendChild(el('strong', '', p.name));
+    th.appendChild(el('span', 'cmp-city', p.city || p.regionCode || ''));
+    if (p.groupMatch && p.groupMatch.status !== 'unset') th.appendChild(createGroupMatchBadge(p.groupMatch));
+    const rmBtn = el('button', 'link sub cmp-remove', '제외');
+    rmBtn.type = 'button';
+    rmBtn.setAttribute('aria-label', `${p.name} 비교에서 빼기`);
+    rmBtn.addEventListener('click', () => handlers.onRemoveCompare?.(p.id));
+    th.appendChild(rmBtn);
+    headRow.appendChild(th);
+  }
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  const tbody = el('tbody');
+  const allFields = limited.map(fieldsOf);
+  for (let i = 0; i < allFields[0].length; i++) {
+    const tr = el('tr');
+    tr.appendChild(el('th', 'cmp-k', allFields[0][i][0]));
+    for (const f of allFields) {
+      const v = f[i][1];
+      tr.appendChild(el('td', `cmp-v${/미확인|미등록|없음$/.test(v) && v !== '없음' ? ' is-unknown' : ''}`, v));
     }
-    card.appendChild(dl);
-
-    if (handlers.onAddToEvent) {
-      const addBtn = el('button', 'link', '📋 이 식당을 내 행사에 담기');
+    tbody.appendChild(tr);
+  }
+  if (handlers.onAddToEvent) {
+    const tr = el('tr', 'cmp-actions');
+    tr.appendChild(el('th', 'cmp-k', ''));
+    for (const p of limited) {
+      const td = el('td');
+      const addBtn = el('button', 'link sub', '📋 내 행사에 담기');
       addBtn.type = 'button';
       addBtn.addEventListener('click', () => handlers.onAddToEvent(p));
-      card.appendChild(addBtn);
+      td.appendChild(addBtn);
+      tr.appendChild(td);
     }
-    cardsWrap.appendChild(card);
+    tbody.appendChild(tr);
   }
-
-  wrap.appendChild(cardsWrap);
+  table.appendChild(tbody);
+  scroller.appendChild(table);
+  wrap.appendChild(scroller);
   return wrap;
 }

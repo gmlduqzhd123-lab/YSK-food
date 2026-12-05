@@ -33,7 +33,8 @@ import {
   filterAndClassifyRestaurants,
   warmRestaurantEvaluations,
   getCategoriesForMode,
-  matchVenueFromQuery
+  matchVenueFromQuery,
+  isSuitableForMode
 } from './domain/search.js';
 import {
   PersonalStorageManager,
@@ -527,16 +528,20 @@ export class YskFoodApp {
     banner.hidden = false;
     banner.className = 'status-banner info';
     const regTitle = regMeta ? `${regMeta.sidoName || ''} ${regMeta.name}`.trim() : '전국 전체';
-    const modeFilterText = this.state.mode !== 'general'
-      ? ' · 🏫 초등·선수단 맞춤 추천 (술집·포차·카페 자동 제외)'
-      : '';
+    // 학교·선수단 모드는 그 모드에 맞는 식당 수를 보여 준다 (목록 수와 맞게)
+    const mode = this.state.mode;
+    const suitable = mode === 'general' ? this.currentRestaurants : this.currentRestaurants.filter(p => isSuitableForMode(p, mode));
+    const suitableGroup = mode === 'general' ? groupVerifiedCount : suitable.filter(p => p.groupProfile?.availability === 'yes').length;
+    const modeLabel = { school: '학교 단체식사 맞춤 ', athlete: '선수단 식사 맞춤 ' }[mode] || '맛집 ';
+    const excludedText = mode !== 'general' && totalCount > suitable.length ? ` (술집·카페 등 ${totalCount - suitable.length}곳 제외)` : '';
     // 자료 확인일: 지금 보이는 식당의 단체정보 확인일 중 가장 최근 날짜
     let latestChecked = '';
     for (const p of this.currentRestaurants) {
       const c = p.groupProfile?.checkedAt;
       if (c && c > latestChecked) latestChecked = c;
     }
-    banner.textContent = `📍 ${regTitle}: 등록 ${totalCount}곳 · 지도 위치 확인 ${totalCount - unverifiedCoordCount}곳 (좌표 미확인 ${unverifiedCoordCount}곳) · 단체석 있음 ${groupVerifiedCount}곳${modeFilterText}${latestChecked ? ` · 최근 확인 ${latestChecked}` : ''}`;
+    // 사용자에게 필요한 것만: 지역 · 맞춤 식당 수 · 단체석 수 · 자료 확인일 (좌표 미확인은 있을 때만)
+    banner.textContent = `📍 ${regTitle} · ${modeLabel}${suitable.length.toLocaleString()}곳${excludedText} · 단체석 ${suitableGroup.toLocaleString()}곳${unverifiedCoordCount > 0 ? ` · 지도 위치 미확인 ${unverifiedCoordCount}곳` : ''}${latestChecked ? ` · ${latestChecked} 확인` : ''}`;
     this.appendNearbyRegionButton(banner);
   }
 
@@ -894,7 +899,7 @@ export class YskFoodApp {
       reservationRequired: false
     });
     document.querySelectorAll('.gc-chip').forEach(chip => chip.setAttribute('aria-pressed', 'false'));
-    ['gc-students', 'gc-budget'].forEach(id => {
+    ['gc-students', 'gc-staff', 'gc-budget', 'gc-buses', 'gc-visit-date', 'gc-start-time', 'gc-end-time'].forEach(id => {
       const inp = document.getElementById(id);
       if (inp) inp.value = '';
     });
@@ -921,8 +926,10 @@ export class YskFoodApp {
 
     if (countEl) {
       countEl.textContent = hasGroupCriteria
-        ? `후보 ${counts.totalMatched}곳 (충족 ${counts.confirmedMet} · 확인필요 ${counts.needsCheck})`
-        : `맛집 ${counts.totalMatched}곳 (표시 ${pageSlice.shownCount}곳)`;
+        ? `후보 ${counts.totalMatched.toLocaleString()}곳 (충족 ${counts.confirmedMet} · 확인필요 ${counts.needsCheck})`
+        : `맛집 ${counts.totalMatched.toLocaleString()}곳`;
+      // 몇 곳까지 보이는지는 목록 끝 '더 보기'에서 안내한다
+      countEl.title = `${pageSlice.shownCount}곳 표시 중`;
       if (this.loadingProgress) countEl.textContent += ' · 나머지 지역 불러오는 중…';
     }
     if (sortNoteEl) {
@@ -1123,10 +1130,16 @@ export class YskFoodApp {
         mainBtn.appendChild(groupRow);
       }
 
-      mainBtn.addEventListener('click', () => this.selectPlace(strId, true));
+      // 휴대폰: 카드를 누르면 지도에서 고르고 상세를 바로 연다 (지도가 작아 상세가 더 쓸모 있다)
+      const isPhone = this.mobileQuery?.matches;
+      if (isPhone) mainBtn.setAttribute('aria-label', `${place.name} 상세 보기`);
+      mainBtn.addEventListener('click', () => {
+        this.selectPlace(strId, true);
+        if (this.mobileQuery?.matches) this.openPlaceDetailModal(place);
+      });
       li.append(
         mainBtn,
-        createPlaceActionButtons(place, { ...handlers, compact: true }, {
+        createPlaceActionButtons(place, { ...handlers, compact: true, hideInfo: isPhone }, {
           favoriteIds: this.favoriteIds,
           compareIds: this.state.compareIds
         })
@@ -1553,7 +1566,8 @@ export class YskFoodApp {
     reportBtn.textContent = '🚩 정보 오류·폐업 제보';
     reportBtn.addEventListener('click', () => this.openReportDraftModal(place));
 
-    this.openModal(`${place.name} — 단체·상세 정보`, body, [copyDocBtn, qrBtn, addEventBtn, reportBtn]);
+    // 주 버튼은 '내 행사에 담기' 하나, 나머지는 더보기 메뉴로
+    this.openModal(`${place.name} — 단체·상세 정보`, body, [this.buildMoreMenu('⋯ 더보기', [copyDocBtn, qrBtn, reportBtn]), addEventBtn]);
   }
 
   async openCandidateCompareModal(placesOverride = null) {
@@ -1681,7 +1695,55 @@ export class YskFoodApp {
       this.printCandidateComparison(places, criteria);
     });
 
-    this.openModal('⚖️ 후보 식당 비교 (최대 3곳)', body, [inquiryAllBtn, voteTextBtn, csvBtn, printCompareBtn, shareCompareBtn, qrCompareBtn]);
+    // 주 버튼은 '문의 문구 복사' 하나, 나머지는 내보내기·공유 메뉴로
+    inquiryAllBtn.className = 'link';
+    this.openModal('⚖️ 후보 식당 비교 (최대 3곳)', body, [
+      this.buildMoreMenu('📤 내보내기·공유', [voteTextBtn, csvBtn, printCompareBtn, shareCompareBtn, qrCompareBtn]),
+      inquiryAllBtn
+    ]);
+  }
+
+  /**
+   * 화면 폭에 맞춰 이용 모드·행사 종류·기준점 선택 위치를 바꾼다.
+   * PC: 모드 버튼 → 머리줄, 행사 종류·기준점 → 검색 줄 / 휴대폰: 원래 자리(설정 창)
+   */
+  arrangeDesktopControls() {
+    const tabs = document.querySelector('.mode-tabs');
+    const selectors = document.querySelector('.mode-Selectors');
+    const modeBar = document.querySelector('.mode-bar');
+    const header = document.querySelector('header');
+    const searchBox = document.querySelector('.search-box');
+    if (!tabs || !selectors || !modeBar || !header || !searchBox) return;
+    if (!this.modeControlsHome) this.modeControlsHome = { tabsNext: tabs.nextSibling, guide: document.getElementById('preset-guide-note') };
+    const desktop = !this.mobileQuery.matches;
+    document.documentElement.classList.toggle('desk-compact', desktop);
+    if (desktop) {
+      if (tabs.parentElement !== header) header.insertBefore(tabs, header.querySelector('.head-menu-btn'));
+      if (selectors.parentElement !== searchBox) searchBox.appendChild(selectors);
+    } else {
+      if (tabs.parentElement !== modeBar) modeBar.insertBefore(tabs, modeBar.firstChild);
+      if (selectors.parentElement !== modeBar) modeBar.insertBefore(selectors, this.modeControlsHome.guide || null);
+    }
+  }
+
+  /** 창 아래 버튼 여러 개를 하나로 묶는 펼침 메뉴 (위로 열림) */
+  buildMoreMenu(label, buttons = []) {
+    const menu = document.createElement('details');
+    menu.className = 'modal-more-menu';
+    const summary = document.createElement('summary');
+    summary.className = 'link sub';
+    summary.textContent = label;
+    menu.appendChild(summary);
+    const list = document.createElement('div');
+    list.className = 'modal-more-list';
+    for (const btn of buttons.filter(Boolean)) {
+      btn.classList.remove('link');
+      btn.classList.add('modal-more-item');
+      btn.addEventListener('click', () => { menu.open = false; });
+      list.appendChild(btn);
+    }
+    menu.appendChild(list);
+    return menu;
   }
 
   /** 비교 후보를 한 장짜리 표로 인쇄 (항목이 행, 식당이 열) */
@@ -3037,16 +3099,29 @@ export class YskFoodApp {
         const on = chip.getAttribute('aria-pressed') !== 'true';
         mealChips.forEach(c => c.setAttribute('aria-pressed', String(c === chip && on)));
         const gc = this.state.groupCriteria;
+        const dateInput = document.getElementById('gc-visit-date');
         if (on) {
           [gc.startTime, gc.endTime] = MEAL_TIMES[chip.dataset.meal];
-          gc.visitDate = todayText();
+          // 방문일을 이미 골랐으면 그 날짜, 아니면 오늘
+          gc.visitDate = dateInput?.value || gc.visitDate || todayText();
         } else {
           gc.startTime = '';
           gc.endTime = '';
-          gc.visitDate = '';
+          if (!dateInput?.value) gc.visitDate = '';
         }
+        // 펼친 칸의 날짜·시간도 함께 맞춘다
+        const setVal = (id, v) => { const inp = document.getElementById(id); if (inp) inp.value = v || ''; };
+        setVal('gc-visit-date', gc.visitDate);
+        setVal('gc-start-time', gc.startTime);
+        setVal('gc-end-time', gc.endTime);
         this.state.visibleLimit = PAGE_SIZE;
         this.applyFilters(false);
+      });
+    });
+    // 시작·끝 시간을 직접 고치면 아침·점심·저녁 버튼 선택을 푼다
+    ['gc-start-time', 'gc-end-time'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', () => {
+        mealChips.forEach(c => c.setAttribute('aria-pressed', 'false'));
       });
     });
     document.querySelectorAll('.gc-chip[data-need]').forEach(chip => {
@@ -3144,6 +3219,13 @@ export class YskFoodApp {
     }
     window.addEventListener('resize', () => this.mapController.relayout());
     this.bindPanelSheetDrag(panelEl);
+
+    // PC: 이용 모드 버튼은 주황 머리줄 가운데로, 행사 종류·기준점은 검색 줄로 옮겨 위쪽 줄을 하나 줄인다
+    this.arrangeDesktopControls();
+    this.mobileQuery.addEventListener?.('change', () => {
+      this.arrangeDesktopControls();
+      this.mapController.relayout();
+    });
 
     // 휴대폰은 목록 위주로 연다 (지도는 위쪽에 작게, 식당을 고르면 반반으로 펼침)
     // 첫 크기는 애니메이션 없이 정해야 지도가 처음부터 그 크기에 맞춰 범위를 잡는다
