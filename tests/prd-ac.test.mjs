@@ -1579,3 +1579,49 @@ describe('UI/UX 10대 고도화 기능 검증', () => {
     }
   });
 });
+
+describe('검색 표기 통일·행사 기본값과 고치기', () => {
+  test('돈가스/돈까스 등 다른 표기와 띄어 쓴 단어를 함께 찾는다', async () => {
+    const { filterAndClassifyRestaurants, normalizeSearchText } = await import('../assets/releases/v2.0.0/js/domain/search.js');
+    assert.equal(normalizeSearchText('등심 돈까스'), normalizeSearchText('등심돈가스'));
+    const mk = (id, name, menu) => ({
+      id, name, city: '서울 강남구', regionCode: 'seoul-gangnam', address: '서울 강남구 논현로 1', categoryIds: ['양식·일식'],
+      menus: [{ id: `${id}-m`, name: menu, priceKRW: 9000, priceBasis: 'per_person' }], groupProfile: {}, openingHours: { status: 'unknown' }
+    });
+    const list = [mk('a', '가집', '수제돈까스'), mk('b', '나집', '등심돈가스'), mk('c', '다집', '비빔냉면')];
+    const find = q => filterAndClassifyRestaurants(list, { regionCode: 'nationwide', query: q }).combinedList.map(p => p.id).sort().join('');
+    assert.equal(find('돈가스'), 'ab');
+    assert.equal(find('돈까스'), 'ab');
+    assert.equal(find('강남 돈까스'), 'ab');
+    assert.equal(find('비빔 냉면'), 'c');
+    assert.equal(find('강남 짬뽕'), '');
+  });
+
+  test('새 행사는 오늘 날짜로 만들고, 날짜·시간·인원을 고치면 수량과 상태가 함께 바뀐다', async () => {
+    const { updateMealPlanBasics } = await import('../assets/releases/v2.0.0/js/ui/event.js');
+    const { getKoreaDateTimeParts } = await import('../assets/releases/v2.0.0/js/domain/hours.js');
+    assert.equal(createNewPersonalEvent({}).mealPlans[0].date, getKoreaDateTimeParts(new Date()).dateStr);
+
+    const ev = createNewPersonalEvent({ startDate: '2027-03-10', studentCount: 0, staffCount: 0, mealTime: { startTime: '17:30', endTime: '19:30' } });
+    const mp = ev.mealPlans[0];
+    assert.equal(mp.mealSlot, 'dinner');
+    const place = {
+      id: 'ysk-r-1', name: '가게', regionCode: 'jn-yeosu', address: '여수', location: { lat: 34.7, lng: 127.6, status: 'verified' }, groupProfile: {},
+      menus: [{ id: 's', name: '전골(대)', priceKRW: 45000, priceBasis: 'per_set' }, { id: 'p', name: '정식', priceKRW: 9000, priceBasis: 'per_person' }]
+    };
+    const { candidateRecord } = addCandidateToMealPlan(mp, place, {});
+    assert.equal(candidateRecord.orderDraft.orderLines[0].unitPriceKRW, 9000, '세트 가격이 아니라 1인 가격을 쓴다');
+
+    const [student, staff] = mp.diners;
+    const res = updateMealPlanBasics(ev, mp.id, { date: '2027-03-12', startTime: '11:30', endTime: '13:00', counts: { [student.groupId]: '80', [staff.groupId]: '5' }, busCount: '2' });
+    assert.equal(res.valid, true);
+    const next = res.event.mealPlans[0];
+    assert.equal(next.label, '2027-03-12 중식');
+    assert.deepEqual(res.event.dates, ['2027-03-12']);
+    assert.deepEqual(next.candidateRecords[0].orderDraft.orderLines.map(l => l.quantity), [80, 5]);
+    assert.equal(next.busCount, 2);
+    assert.equal(mp.date, '2027-03-10', '원본은 바꾸지 않는다');
+    assert.equal(updateMealPlanBasics(ev, mp.id, { date: '2027-03-12', startTime: '13:00', endTime: '12:00' }).valid, false);
+    assert.equal(updateMealPlanBasics(ev, mp.id, { date: '2027-03-12', startTime: '11:00', endTime: '12:00', counts: { [student.groupId]: '-1' } }).valid, false);
+  });
+});

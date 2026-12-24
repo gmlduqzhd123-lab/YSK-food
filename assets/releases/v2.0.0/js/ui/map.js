@@ -676,13 +676,25 @@ export class MapController {
     if (this.map.getLevel() > SINGLE_PLACE_LEVEL) {
       this.map.setLevel(SINGLE_PLACE_LEVEL);
     }
+    const target = this.centerForOverlay(entry);
     if (smooth && this.map.panTo) {
-      this.map.panTo(entry.position);
+      this.map.panTo(target);
     } else {
-      this.map.setCenter(entry.position);
+      this.map.setCenter(target);
     }
 
     return { focused: true, id: strId };
+  }
+
+  /** 말풍선이 지도 위쪽에서 잘리지 않도록, 필요한 만큼 핀을 화면 아래로 내린 중심점 */
+  centerForOverlay(entry) {
+    const mapH = this.map.getNode?.().clientHeight || 0;
+    const need = (entry.content?.offsetHeight || 0) + 40 + 12; // 말풍선 + 핀 높이 + 여백
+    const shift = Math.min(need - mapH / 2, mapH / 2 - 16);
+    if (!mapH || shift <= 0) return entry.position;
+    const proj = this.map.getProjection();
+    const pt = proj.containerPointFromCoords(entry.position);
+    return proj.coordsFromContainerPoint(new kakao.maps.Point(pt.x, pt.y - shift));
   }
 
   closeOverlay() {

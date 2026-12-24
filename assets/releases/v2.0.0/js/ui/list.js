@@ -241,10 +241,37 @@ export function createPlaceActionButtons(place, handlers = {}, state = {}) {
   return box;
 }
 
+/** 휴대폰 지도 말풍선: 지도가 작아 이름·가격·영업 여부만 담고, 누르면 상세를 연다 */
+function createCompactOverlayDom(place, onClose, handlers) {
+  const wrap = el('div', 'wrap is-compact');
+  const main = el('button', 'compact-main');
+  main.type = 'button';
+  main.setAttribute('aria-label', `${place.name} 상세 보기`);
+  main.appendChild(el('strong', '', place.name));
+  const row = el('span', 'compact-meta', `💰 ${place.price || '가격 미확인'}`);
+  const badge = createOpenStatusBadge(place);
+  if (badge) row.appendChild(badge);
+  main.appendChild(row);
+  main.addEventListener('click', e => {
+    e.stopPropagation();
+    handlers.onOpenDetailModal?.(place);
+  });
+  const closeBtn = el('button', 'close', '✖');
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '닫기');
+  closeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    onClose?.();
+  });
+  wrap.append(main, closeBtn);
+  return wrap;
+}
+
 /**
  * 선택 시 지연 생성되는 지도 커스텀 오버레이 DOM(Section 9)
  */
 export function createMapOverlayDom(place, onClose, handlers = {}, state = {}) {
+  if (state.compact) return createCompactOverlayDom(place, onClose, handlers);
   const wrap = el('div', 'wrap');
 
   const safeImg = sanitizeHttpUrl(place.image);
