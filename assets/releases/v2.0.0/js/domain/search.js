@@ -679,6 +679,50 @@ const FALLBACK_SCHOOL_TRIP_LANDMARKS = [
 
 const GENERIC_VENUE_STOPWORDS = new Set(['박물관', '과학관', '운동장', '종합운동장', '체육관', '공원', '광장', '해수욕장', '관광지', '유적지']);
 
+// 같은 음식인데 다르게 적는 말을 한 가지로 맞춘다 (자료에도 두 표기가 섞여 있다)
+const SPELLING_VARIANTS = [
+  [/돈까/g, '돈가'],
+  [/자장/g, '짜장'],
+  [/떡뽁이|떡복이|떡볶기/g, '떡볶이'],
+  [/쭈꾸미|쭈구미/g, '주꾸미'],
+  [/아구(?=찜|탕|수육|불고기)/g, '아귀'],
+  [/육계장/g, '육개장'],
+  [/찌게/g, '찌개'],
+  [/순댓국/g, '순대국'],
+  [/만둣국/g, '만두국'],
+  [/북엇국/g, '북어국'],
+  [/낚지/g, '낙지']
+];
+
+/** 검색 비교용 글자: 소문자, 공백 제거, 같은 음식의 다른 표기 통일 */
+export function normalizeSearchText(text) {
+  let t = String(text || '').toLowerCase().replace(/\s+/g, '');
+  for (const [re, to] of SPELLING_VARIANTS) t = t.replace(re, to);
+  return t;
+}
+
+// 식당별 검색용 글자 저장 (글자를 칠 때마다 1만여 곳을 다시 만들지 않게)
+const HAYSTACK_CACHE = new WeakMap();
+function getSearchHaystack(place) {
+  let h = HAYSTACK_CACHE.get(place);
+  if (h === undefined) {
+    const categories = Array.isArray(place.categoryIds) ? place.categoryIds : [place.category];
+    const menuNames = Array.isArray(place.menus) ? place.menus.map(m => m.name) : [place.menu];
+    // 항목 사이에 '|'를 넣어 앞 항목 끝과 뒤 항목 앞이 이어져 잘못 맞는 일을 막는다
+    h = [place.name, place.branchName, place.city, place.address, ...categories, ...menuNames, place.note]
+      .filter(Boolean)
+      .map(normalizeSearchText)
+      .join('|');
+    HAYSTACK_CACHE.set(place, h);
+  }
+  return h;
+}
+
+/** 검색어를 띄어 쓴 단어로 나눠 모두 들어 있는지 볼 목록 (예: '강남 돈까스' → ['강남', '돈가스']) */
+function searchTokens(query) {
+  return String(query || '').split(/\s+/).map(normalizeSearchText).filter(Boolean);
+}
+
 export function matchVenueFromQuery(query = '', venues = []) {
   const rawQ = String(query || '').trim();
   if (!rawQ || rawQ.length < 2) return null;
@@ -1097,6 +1141,9 @@ export function filterAndClassifyRestaurants(restaurants = [], filterState = {},
     ? (groupDef.regionCodes ? new Set(groupDef.regionCodes) : null)
     : (regionCode && regionCode !== 'all' && regionCode !== 'nationwide' ? new Set([regionCode]) : null);
 
+  const queryTokens = searchTokens(q);
+  const venueTokens = searchTokens(venueMatch?.remainingQuery);
+
   const allEvaluated = [];
   const confirmedMetList = [];
   const needsCheckList = [];
@@ -1143,21 +1190,8 @@ export function filterAndClassifyRestaurants(restaurants = [], filterState = {},
 
     // 검색어(이름·지점명·메뉴·주소·지역·공개 메모 + 체험처·박물관·경기장 반경 매칭 #7)
     if (q) {
-      const menuNames = Array.isArray(place.menus) ? place.menus.map(m => m.name).join(' ') : (place.menu || '');
-      const haystack = [
-        place.name,
-        place.branchName,
-        place.city,
-        place.address,
-        ...placeCategories,
-        menuNames,
-        place.note
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-
-      const literalMatch = haystack.includes(q);
+      const haystack = getSearchHaystack(place);
+      const literalMatch = queryTokens.every(t => haystack.includes(t));
       let landmarkRadiusMatch = false;
       if (!literalMatch && venueMatch) {
         const coords = getPlaceCoords(place);
@@ -1165,7 +1199,7 @@ export function filterAndClassifyRestaurants(restaurants = [], filterState = {},
         const isNearVenue = (distFromVenue !== null && distFromVenue <= 15) ||
           (!coords && venueMatch.venue.regionCode && place.regionCode === venueMatch.venue.regionCode);
         if (isNearVenue) {
-          landmarkRadiusMatch = !venueMatch.remainingQuery || haystack.includes(venueMatch.remainingQuery);
+          landmarkRadiusMatch = venueTokens.every(t => haystack.includes(t));
         }
       }
       if (!literalMatch && !landmarkRadiusMatch) continue;

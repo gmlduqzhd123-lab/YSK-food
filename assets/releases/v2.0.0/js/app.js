@@ -20,6 +20,7 @@ import {
   validateRegionDataset
 } from './data/normalize.js';
 import { DatasetRepository } from './data/repository.js';
+import { calculateDinersSummary } from './domain/budget.js';
 import { addDaysToKoreaDateStr, buildPlannedMealWindow, formatHoursSummary, getKoreaDateTimeParts, getOpenStatus } from './domain/hours.js';
 import { evaluateMealPlanCost } from './domain/budget.js';
 import {
@@ -63,6 +64,7 @@ import {
   createNewPersonalEvent,
   recordCandidateQuote,
   recordMealConfirmation,
+  updateMealPlanBasics,
   selectMealPlanCandidate,
   verifyOfflineReadiness
 } from './ui/event.js';
@@ -80,6 +82,9 @@ import {
 } from './ui/share.js';
 
 let appInitialized = false;
+
+// 식사 버튼(아침·점심·저녁)이 넣는 시간
+const MEAL_TIMES = { breakfast: ['07:00', '09:00'], lunch: ['11:30', '13:30'], dinner: ['17:30', '19:30'] };
 
 export class YskFoodApp {
   constructor() {
@@ -144,6 +149,11 @@ export class YskFoodApp {
     this.pendingMapBounds = null;
     this.compareCache = new Map();
     this.recentQueries = this.loadRecentQueries();
+    this.modalHistoryActive = false; // 뒤로가기로 닫을 수 있는 창 이력이 있는지
+    this.ignoreNextPop = false;      // 창을 직접 닫아 생긴 popstate는 건너뛴다
+    this.routing = false;            // 주소를 해석하는 중에는 주소를 다시 쓰지 않는다
+    this.criteriaRestored = false;
+    this.lastSavedCriteria = '';
 
     this.mapController = new MapController({
       onSelectPlace: (placeId, fromList) => this.selectPlace(placeId, fromList),
@@ -152,9 +162,92 @@ export class YskFoodApp {
       createOverlayDom: (place, onClose) =>
         createMapOverlayDom(place, onClose, this.getPlaceActionHandlers(), {
           favoriteIds: this.favoriteIds,
-          compareIds: this.state.compareIds
+          compareIds: this.state.compareIds,
+          compact: Boolean(this.mobileQuery?.matches)
         })
     });
+  }
+
+  // ---- 단체 조건 저장·주소 반영 ----
+
+  /** 이 기기에 저장해 둔 단체 조건을 한 번만 되살린다 (학교·선수단 모드에서만) */
+  restoreGroupCriteria() {
+    if (this.criteriaRestored || this.state.mode === 'general') return;
+    this.criteriaRestored = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem('ysk-group-criteria') || 'null');
+      if (!saved || typeof saved !== 'object') return;
+      const gc = this.state.groupCriteria;
+      for (const key of Object.keys(gc)) {
+        if (typeof saved[key] === typeof gc[key]) gc[key] = saved[key];
+      }
+      // 지난 방문일은 되살리지 않는다
+      const today = getKoreaDateTimeParts(new Date())?.dateStr || '';
+      if (gc.visitDate && gc.visitDate < today) Object.assign(gc, { visitDate: '', startTime: '', endTime: '' });
+      this.syncGroupCriteriaInputs();
+    } catch {
+      // 저장소를 쓸 수 없으면 빈 조건으로 시작
+    }
+  }
+
+  saveGroupCriteria() {
+    if (this.state.mode === 'general' || !this.criteriaRestored) return;
+    const json = JSON.stringify(this.state.groupCriteria);
+    if (json === this.lastSavedCriteria) return;
+    this.lastSavedCriteria = json;
+    try {
+      localStorage.setItem('ysk-group-criteria', json);
+    } catch {
+      // 저장소 제한 시 이번 방문 동안만 유지
+    }
+  }
+
+  /** 조건 값을 입력 칸과 식사·필요 버튼에 맞춘다 */
+  syncGroupCriteriaInputs() {
+    const gc = this.state.groupCriteria;
+    const fields = {
+      'gc-students': gc.studentCount, 'gc-staff': gc.staffCount, 'gc-budget': gc.budgetPerPersonKRW, 'gc-buses': gc.busCount,
+      'gc-visit-date': gc.visitDate, 'gc-start-time': gc.startTime, 'gc-end-time': gc.endTime
+    };
+    for (const [id, value] of Object.entries(fields)) {
+      const input = document.getElementById(id);
+      if (input) {
+        input.value = value || '';
+        input.dispatchEvent(new Event('ysk-sync'));
+      }
+    }
+    document.querySelectorAll('.gc-chip[data-meal]').forEach(chip => {
+      const [start, end] = MEAL_TIMES[chip.dataset.meal] || [];
+      chip.setAttribute('aria-pressed', String(Boolean(gc.startTime) && gc.startTime === start && gc.endTime === end));
+    });
+    document.querySelectorAll('.gc-chip[data-need]').forEach(chip => chip.setAttribute('aria-pressed', String(Boolean(gc[chip.dataset.need]))));
+  }
+
+  /** 지금 지역·모드·검색어·종류를 담은 지도 주소 (새로고침하거나 복사해 보내도 같은 화면이 열리게) */
+  buildMapUrl() {
+    const res = buildPublicShareUrl({
+      mode: this.state.mode,
+      q: this.state.query,
+      category: this.state.category,
+      open: this.state.openOnly
+    });
+    if (!res.valid) return null;
+    const url = new URL(res.url);
+    url.searchParams.set('region', this.state.regionCode || 'nationwide');
+    return url.href;
+  }
+
+  syncUrlFromState() {
+    const homeEl = document.getElementById('home');
+    if (this.routing || this.modalHistoryActive || (homeEl && !homeEl.hidden)) return;
+    if (this.state.selectedId && history.state?.yskView === 'detail') return;
+    const url = this.buildMapUrl();
+    if (!url || url === window.location.href) return;
+    try {
+      history.replaceState({ yskView: 'map' }, '', url);
+    } catch {
+      // 짧은 시간에 너무 자주 바꾸면 막는 브라우저가 있다 (다음 변경 때 다시 반영)
+    }
   }
 
   loadRecentQueries() {
@@ -298,7 +391,17 @@ export class YskFoodApp {
   /**
    * URL 라우터 적용 (초기 진입 & popstate 공통 호출 - Section 9, AC36)
    */
-  async applyRouteFromLocation({ isInitialLoad = false, fromPopstate = false } = {}) {
+  async applyRouteFromLocation(options = {}) {
+    const token = (this.routeToken = (this.routeToken || 0) + 1);
+    this.routing = true;
+    try {
+      await this.applyRoute(options);
+    } finally {
+      if (token === this.routeToken) this.routing = false;
+    }
+  }
+
+  async applyRoute({ isInitialLoad = false, fromPopstate = false } = {}) {
     const route = parseRouteFromUrl(window.location.href);
     const homeEl = document.getElementById('home');
     if (fromPopstate && route.showHome) {
@@ -314,6 +417,7 @@ export class YskFoodApp {
       this.state.favOnly = Boolean(route.filters.fav);
       this.state.openOnly = Boolean(route.filters.open);
       this.syncFilterControlsFromState();
+      this.restoreGroupCriteria();
     }
 
     // 1) 모호한 링크(restaurantId와 restaurantIds가 동시에 있는 경우 - FR01)
@@ -339,7 +443,6 @@ export class YskFoodApp {
         if (loadRes?.stale) return;
         this.applyFilters(false);
         this.selectPlace(res.restaurant.id, true, { skipHistoryPush: true });
-        this.openPlaceDetailModal(res.restaurant);
 
         if (isInitialLoad || route.ignoredLegacyPlace) {
           const cleanShare = buildPublicShareUrl({
@@ -348,9 +451,18 @@ export class YskFoodApp {
             mode: this.state.mode
           });
           if (cleanShare.valid) {
-            history.replaceState({ yskView: 'detail', restaurantId: res.restaurant.id }, '', cleanShare.url);
+            // 공유 링크로 바로 열었을 때도 뒤로가기가 사이트를 나가지 않고 상세 창부터 닫게 지도 이력을 먼저 둔다
+            const mapUrl = this.buildMapUrl();
+            if (!history.state?.modalEntry && mapUrl) {
+              history.replaceState({ yskView: 'map' }, '', mapUrl);
+              history.pushState({ yskView: 'detail', restaurantId: res.restaurant.id, modalEntry: true }, '', cleanShare.url);
+            } else {
+              history.replaceState({ yskView: 'detail', restaurantId: res.restaurant.id, modalEntry: true }, '', cleanShare.url);
+            }
           }
         }
+        // 뒤로·앞으로 가기로 온 경우에는 상세 창을 열었던 이력일 때만 창을 연다
+        if (!fromPopstate || history.state?.modalEntry) this.openPlaceDetailModal(res.restaurant, { historyReady: Boolean(history.state?.modalEntry) });
         return;
       }
 
@@ -428,6 +540,7 @@ export class YskFoodApp {
       }
     } else {
       if (homeEl) homeEl.hidden = true;
+      if (fromPopstate) this.clearSelection();
       const loadRes = await this.loadSelectedRegionData(this.state.regionCode);
       if (loadRes?.stale) return;
       this.applyFilters(true);
@@ -709,6 +822,8 @@ export class YskFoodApp {
     this.renderActiveFilterChips(result);
     this.renderPlaceList(result);
     this.updateCompareTrayUi();
+    this.saveGroupCriteria();
+    this.syncUrlFromState();
   }
 
   /**
@@ -1134,8 +1249,9 @@ export class YskFoodApp {
       const isPhone = this.mobileQuery?.matches;
       if (isPhone) mainBtn.setAttribute('aria-label', `${place.name} 상세 보기`);
       mainBtn.addEventListener('click', () => {
-        this.selectPlace(strId, true);
-        if (this.mobileQuery?.matches) this.openPlaceDetailModal(place);
+        const phone = Boolean(this.mobileQuery?.matches);
+        const pushed = this.selectPlace(strId, true, { modalEntry: phone });
+        if (phone) this.openPlaceDetailModal(place, { historyReady: pushed });
       });
       li.append(
         mainBtn,
@@ -1206,9 +1322,11 @@ export class YskFoodApp {
         mode: this.state.mode
       });
       if (shareRes.valid) {
-        history.pushState({ yskView: 'detail', restaurantId: strId }, '', shareRes.url);
+        history.pushState({ yskView: 'detail', restaurantId: strId, ...(options.modalEntry ? { modalEntry: true } : {}) }, '', shareRes.url);
+        return true;
       }
     }
+    return false;
   }
 
   clearSelection() {
@@ -1355,9 +1473,96 @@ export class YskFoodApp {
   /**
    * 식당을 내 행사(PersonalEvent)의 끼니 후보로 담기(FR09)
    */
+  /** 새 행사의 기본값: 단체 조건에 적은 방문일·시간·인원·예산·버스. 적지 않은 값은 임의로 채우지 않는다 */
+  eventDefaultsFromCriteria() {
+    const gc = this.state.groupCriteria;
+    const num = v => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.round(Number(v)) : 0);
+    const today = getKoreaDateTimeParts(new Date())?.dateStr;
+    const budget = num(gc.budgetPerPersonKRW) || null;
+    return {
+      startDate: gc.visitDate && gc.visitDate >= today ? gc.visitDate : today,
+      mealTime: gc.startTime && gc.endTime ? { startTime: gc.startTime, endTime: gc.endTime } : null,
+      studentCount: num(gc.studentCount),
+      staffCount: num(gc.staffCount),
+      studentBudgetKRW: budget,
+      staffBudgetKRW: budget,
+      busCount: num(gc.busCount) || null
+    };
+  }
+
+  /** 행사 저장 후 메모리 목록도 저장본으로 바꾼다. 실패하면 이유를 알린다 */
+  async persistEvent(event) {
+    const res = await this.storageManager.saveEvent(event, event.revision);
+    if (res.saved && res.event) {
+      const idx = this.personalEvents.findIndex(e => e.id === event.id);
+      if (idx >= 0) this.personalEvents[idx] = res.event;
+      return true;
+    }
+    this.showToast(res.message || '저장하지 못했어요. 입력한 내용을 확인해 주세요.');
+    return false;
+  }
+
+  /** 끼니의 날짜·시간·인원·버스를 고치는 칸 */
+  buildMealEditForm(activeEvent, mp) {
+    const needsInput = calculateDinersSummary(mp.diners).totalDiners === 0;
+    const details = document.createElement('details');
+    details.className = 'meal-edit';
+    details.open = needsInput;
+    const summary = document.createElement('summary');
+    summary.textContent = '✏️ 날짜·시간·인원 고치기';
+    const form = document.createElement('form');
+    form.className = 'form-grid';
+    const addField = (label, name, type, value, attrs = {}) => {
+      const wrap = document.createElement('label');
+      wrap.textContent = label;
+      const input = document.createElement('input');
+      Object.assign(input, { type, name, value: value ?? '' });
+      for (const [k, v] of Object.entries(attrs)) input.setAttribute(k, v);
+      wrap.appendChild(input);
+      form.appendChild(wrap);
+      return input;
+    };
+    const dateInput = addField('날짜', 'date', 'date', mp.date, { required: '' });
+    const startInput = addField('시작', 'start', 'time', (mp.plannedStart || '').slice(11, 16), { required: '' });
+    const endInput = addField('끝', 'end', 'time', (mp.plannedEnd || '').slice(11, 16), { required: '' });
+    const countInputs = (mp.diners || []).map(d => [d.groupId, addField(`${d.label} (명)`, `count-${d.groupId}`, 'number', d.count || '', { min: '0', max: '5000', inputmode: 'numeric', placeholder: '명' })]);
+    const busInput = addField('버스 (대)', 'bus', 'number', mp.busCount ?? '', { min: '0', max: '100', inputmode: 'numeric', placeholder: '대' });
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'submit';
+    saveBtn.className = 'link';
+    saveBtn.textContent = '저장';
+    const error = document.createElement('p');
+    error.className = 'form-error';
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+    form.append(saveBtn, error);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const res = updateMealPlanBasics(activeEvent, mp.id, {
+        date: dateInput.value,
+        startTime: startInput.value,
+        endTime: endInput.value,
+        counts: Object.fromEntries(countInputs.map(([id, input]) => [id, input.value])),
+        busCount: busInput.value
+      });
+      if (!res.valid) {
+        error.textContent = res.message;
+        error.hidden = false;
+        return;
+      }
+      if (await this.persistEvent(res.event)) {
+        await this.openPersonalEventsModal();
+        this.showToast('날짜·시간·인원을 고쳤어요.');
+      }
+    });
+    details.append(summary, form);
+    return details;
+  }
+
   async handleAddPlaceToActiveEvent(place) {
     if (this.personalEvents.length === 0) {
       const defaultEv = createNewPersonalEvent({
+        ...this.eventDefaultsFromCriteria(),
         title: `${place.city || '현장'} 단체식사 계획`,
         eventType: this.state.presetId || (this.state.mode === 'athlete' ? 'school_sports_club' : 'field_trip')
       });
@@ -1431,8 +1636,13 @@ export class YskFoodApp {
   // 모달 공통 관리 (초점 이동·Escape 닫기·초점 복원 - Section 10, AC28)
   // ==========================================================================
 
-  openModal(titleText, bodyNode, footerNodes = []) {
-    this.closeModal();
+  openModal(titleText, bodyNode, footerNodes = [], { historyReady = false } = {}) {
+    // 창에서 다른 창으로 넘어갈 때는 뒤로가기 이력을 그대로 이어 쓴다
+    this.closeModal({ keepHistory: true });
+    if (!this.modalHistoryActive) {
+      if (!historyReady) history.pushState({ ...(history.state || {}), modalEntry: true }, '', window.location.href);
+      this.modalHistoryActive = true;
+    }
     this.lastFocusedElement = document.activeElement;
 
     const backdrop = document.createElement('div');
@@ -1483,16 +1693,35 @@ export class YskFoodApp {
       if (e.key === 'Escape') {
         e.stopPropagation();
         this.closeModal();
+      } else if (e.key === 'Tab') {
+        // Tab은 열린 창 안에서만 돈다
+        const items = [...dialog.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
+          .filter(node => !node.disabled && node.getClientRects().length > 0);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const inside = dialog.contains(document.activeElement);
+        if (!inside || (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+          e.preventDefault();
+          (e.shiftKey && inside ? last : first).focus();
+        }
       }
     };
     document.addEventListener('keydown', this.modalKeyHandler, true);
     document.body.appendChild(backdrop);
+    this.positionToast();
     closeBtn.focus();
   }
 
-  closeModal() {
+  closeModal({ keepHistory = false } = {}) {
     const existing = document.getElementById('ysk-active-modal');
     if (existing) existing.remove();
+    if (!keepHistory && this.modalHistoryActive) {
+      // 닫기 버튼·Esc로 닫으면 창을 열 때 넣은 이력도 함께 뺀다
+      this.modalHistoryActive = false;
+      this.ignoreNextPop = true;
+      history.back();
+    }
     if (this.modalKeyHandler) {
       document.removeEventListener('keydown', this.modalKeyHandler, true);
       this.modalKeyHandler = null;
@@ -1502,7 +1731,7 @@ export class YskFoodApp {
     }
   }
 
-  openPlaceDetailModal(place) {
+  openPlaceDetailModal(place, modalOptions = {}) {
     const body = renderPlaceDetailContent(place, this.currentSources, {
       ...this.getPlaceActionHandlers(),
       actionState: {
@@ -1567,7 +1796,7 @@ export class YskFoodApp {
     reportBtn.addEventListener('click', () => this.openReportDraftModal(place));
 
     // 주 버튼은 '내 행사에 담기' 하나, 나머지는 더보기 메뉴로
-    this.openModal(`${place.name} — 단체·상세 정보`, body, [this.buildMoreMenu('⋯ 더보기', [copyDocBtn, qrBtn, reportBtn]), addEventBtn]);
+    this.openModal(`${place.name} — 단체·상세 정보`, body, [this.buildMoreMenu('⋯ 더보기', [copyDocBtn, qrBtn, reportBtn]), addEventBtn], modalOptions);
   }
 
   async openCandidateCompareModal(placesOverride = null) {
@@ -1816,10 +2045,10 @@ export class YskFoodApp {
       btn.className = 'link';
       btn.textContent = `${c.name} (${c.regionName || c.regionCode}) — ${c.address || c.id}`;
       btn.addEventListener('click', async () => {
-        this.closeModal();
+        this.closeModal({ keepHistory: true });
         const urlRes = buildPublicShareUrl({ restaurantId: c.id });
         if (urlRes.valid) {
-          history.replaceState({ yskView: 'detail', restaurantId: c.id }, '', urlRes.url);
+          history.replaceState({ yskView: 'detail', restaurantId: c.id, modalEntry: true }, '', urlRes.url);
         }
         await this.applyRouteFromLocation({ isInitialLoad: false, fromPopstate: true });
       });
@@ -1926,6 +2155,7 @@ export class YskFoodApp {
     newEvBtn.textContent = '➕ 새 행사 계획 만들기';
     newEvBtn.addEventListener('click', async () => {
       const ev = createNewPersonalEvent({
+        ...this.eventDefaultsFromCriteria(),
         title: `단체식사 계획 (${this.personalEvents.length + 1})`,
         eventType: this.state.presetId || (this.state.mode === 'athlete' ? 'training_camp' : 'field_trip')
       });
@@ -1988,20 +2218,19 @@ export class YskFoodApp {
       alert(`${offRes.message}\n\n${offRes.limitationsNotice || ''}`);
     });
 
-    topBar.append(newEvBtn, backupBtn, importLabel, offlineBtn);
-    wrap.appendChild(topBar);
+    topBar.append(newEvBtn);
+    const manageMenu = extra => this.buildMoreMenu('⋯ 백업·공유', [...extra, backupBtn, importLabel, offlineBtn]);
 
     const syncNote = document.createElement('p');
     syncNote.className = 'detail-sub-note';
-    syncNote.textContent = 'ℹ️ 개인 행사 자료는 현재 기기·브라우저(IndexedDB)에만 저장되며 계정 동기화나 자동 공개 게시가 되지 않습니다. 다른 기기로 옮기려면 백업 또는 공유 사본 파일을 내보내세요.';
-    wrap.appendChild(syncNote);
+    syncNote.textContent = 'ℹ️ 행사 계획은 이 기기의 브라우저에만 저장됩니다. 다른 기기로 옮기려면 [⋯ 백업·공유]에서 파일로 내보내세요.';
 
     if (this.personalEvents.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'empty';
-      empty.textContent = '아직 만든 행사 계획이 없습니다. 위 [➕ 새 행사 계획 만들기]를 누르거나 식당 목록에서 [📋 행사에 담기]를 눌러 시작해 보세요.';
-      wrap.appendChild(empty);
-      this.openModal('📅 내 행사 식사 일정·견적 관리', wrap);
+      empty.textContent = '아직 만든 행사 계획이 없습니다. [➕ 새 행사 계획 만들기]를 누르거나 식당 목록에서 [📋 행사에 담기]를 눌러 시작해 보세요.';
+      wrap.append(empty, topBar, syncNote);
+      this.openModal('📅 내 행사 식사 일정·견적 관리', wrap, [manageMenu([])]);
       return;
     }
 
@@ -2015,14 +2244,18 @@ export class YskFoodApp {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `filter-btn${ev.id === activeEvent.id ? ' active' : ''}`;
-      b.textContent = `${ev.title} (rev.${ev.revision})`;
+      b.textContent = ev.title;
       b.addEventListener('click', () => {
         this.activeEventId = ev.id;
         this.openPersonalEventsModal();
       });
       evSelectRow.appendChild(b);
     }
+    newEvBtn.className = 'link sub';
+    newEvBtn.textContent = '➕ 새 행사';
+    evSelectRow.appendChild(newEvBtn);
     wrap.appendChild(evSelectRow);
+    const todayStr = getKoreaDateTimeParts(new Date())?.dateStr || '';
 
     // 현재 행사의 끼니 목록 및 상태 표시
     for (const mp of activeEvent.mealPlans || []) {
@@ -2050,8 +2283,26 @@ export class YskFoodApp {
 
       const head = document.createElement('div');
       head.className = 'meal-card-head';
-      head.textContent = `${mp.date} · ${mp.label || mp.mealSlot} (${(mp.plannedStart || '').slice(11, 16)}~${(mp.plannedEnd || '').slice(11, 16)}) — 상태: ${statusEval.statusLabel} · ${costEval.displayLabel}`;
+      const slotLabel = String(mp.label || '').replace(mp.date, '').trim() || { breakfast: '조식', lunch: '중식', dinner: '석식' }[mp.mealSlot] || '';
+      head.textContent = `${mp.date} ${slotLabel} ${(mp.plannedStart || '').slice(11, 16)}~${(mp.plannedEnd || '').slice(11, 16)}`;
+      const statusBadge = document.createElement('span');
+      statusBadge.className = 'badge fresh-info';
+      statusBadge.textContent = statusEval.statusLabel;
+      head.appendChild(statusBadge);
+      if (mp.date < todayStr) {
+        const pastBadge = document.createElement('span');
+        pastBadge.className = 'badge stale-warn';
+        pastBadge.textContent = '지난 날짜';
+        head.appendChild(pastBadge);
+      }
       card.appendChild(head);
+      const diners = calculateDinersSummary(mp.diners);
+      const factRow = document.createElement('p');
+      factRow.className = 'meal-facts';
+      factRow.textContent = diners.totalDiners > 0
+        ? `총 ${diners.totalDiners.toLocaleString()}명 (${mp.diners.filter(d => d.count > 0).map(d => `${d.label} ${d.count}`).join(', ')})${mp.busCount ? ` · 버스 ${mp.busCount}대` : ''} · ${costEval.displayLabel}`
+        : '인원을 적으면 예상 식비를 계산해요.';
+      card.appendChild(factRow);
       if (publicDiffBanner) card.appendChild(publicDiffBanner);
 
       const candInfo = document.createElement('p');
@@ -2128,7 +2379,7 @@ export class YskFoodApp {
       });
 
       actionRow.append(copyInqBtn, confirmBtn, copyDayBtn);
-      card.appendChild(actionRow);
+      card.append(this.buildMealEditForm(activeEvent, mp), actionRow);
       wrap.appendChild(card);
     }
 
@@ -2136,7 +2387,7 @@ export class YskFoodApp {
     const shareCopyBtn = document.createElement('button');
     shareCopyBtn.type = 'button';
     shareCopyBtn.className = 'link sub';
-    shareCopyBtn.textContent = '📤 공유용 사본 내보내기 (내부 메모 제외 미리보기)';
+    shareCopyBtn.textContent = '📤 공유용 사본 내보내기 (내부 메모 제외)';
     shareCopyBtn.addEventListener('click', () => {
       const shareBuild = buildShareEnvelope(activeEvent, {
         includeSchedule: true,
@@ -2158,12 +2409,13 @@ export class YskFoodApp {
     const printBtn = document.createElement('button');
     printBtn.type = 'button';
     printBtn.className = 'link';
-    printBtn.textContent = '🖨️ 인솔용 일정표 인쇄 / PDF 저장';
+    printBtn.textContent = '🖨️ 일정표 인쇄 / PDF';
     printBtn.addEventListener('click', () => {
       this.triggerTeacherPrintView(activeEvent);
     });
 
-    this.openModal('📅 내 행사 식사 일정·견적 관리', wrap, [shareCopyBtn, printBtn]);
+    wrap.appendChild(syncNote);
+    this.openModal('📅 내 행사 식사 일정·견적 관리', wrap, [manageMenu([shareCopyBtn]), printBtn]);
   }
 
   triggerTeacherPrintView(personalEvent) {
@@ -2192,12 +2444,12 @@ export class YskFoodApp {
         <label>식당 이름 <input type="text" name="restaurantName" required placeholder="예: 이순신수제버거"></label>
       </div>
       <div class="form-row">
-        <label>제보 내용 (폐업·영업시간·전화번호·위치 오류 등, 확인한 날짜와 방법) <textarea name="correctionNote" rows="3" placeholder="예: 11/8 전화 확인 결과 화요일 정기 휴무"></textarea></label>
+        <label>제보 내용 <textarea name="correctionNote" rows="3" placeholder="폐업·영업시간·전화번호·위치 오류 등을 확인한 날짜·방법과 함께 적어 주세요. 예: 11/8 전화 확인 결과 화요일 정기 휴무"></textarea></label>
       </div>
       <div class="form-row">
         <label>단체 좌석 수 (아는 경우) <input type="text" name="seats" placeholder="예: 80석, 룸 2개(각 20명)"></label>
       </div>
-      <p class="detail-sub-note">아래는 단체 이용 후기를 남길 때만 적어 주세요.</p>
+      <details class="report-visit"><summary>🍽️ 단체 이용 후기도 남기기 (선택)</summary>
       <div class="form-row">
         <label>방문일 <input type="date" name="visitDate" value="${today}"></label>
         <label>끼니 구분
@@ -2215,11 +2467,12 @@ export class YskFoodApp {
       <div class="form-row">
         <label>주문 메뉴 및 배식·버스 이용 메모 <input type="text" name="menuSummary" placeholder="예: 돈가스 정식, 버스 2대 하차 후 도보 3분"></label>
       </div>
-      <div class="form-row">
-        <label>참고 링크(선택, http/https만 허용) <input type="url" name="evidenceUrl" placeholder="https://place.map.kakao.com/..."></label>
-      </div>
-      <div class="form-row">
+      <div class="form-row check">
         <label><input type="checkbox" name="publicConsent" checked> 운영자 검토 후 익명 단체 이용 기록으로 공개하는 것에 동의합니다 (학교명은 기본 비공개)</label>
+      </div>
+      </details>
+      <div class="form-row">
+        <label>참고 링크 (선택, http/https만) <input type="url" name="evidenceUrl" placeholder="https://place.map.kakao.com/..."></label>
       </div>
       <div id="report-draft-status" class="detail-notice" hidden></div>
     `;
@@ -2730,7 +2983,22 @@ export class YskFoodApp {
     }
   }
 
-  async openMapFromHome({ regionCode, city, category, query, openOnly, mode, presetId, needs } = {}) {
+  async openMapFromHome(options = {}) {
+    // 홈 이력을 지도 주소로 덮지 않고 지도 이력을 새로 넣는다 (뒤로가기로 홈에 돌아오게)
+    const token = (this.routeToken = (this.routeToken || 0) + 1);
+    this.routing = true;
+    history.pushState({ yskView: 'map' }, '', window.location.href);
+    try {
+      await this.openMapWithOptions(options);
+    } finally {
+      if (token === this.routeToken) {
+        this.routing = false;
+        this.syncUrlFromState();
+      }
+    }
+  }
+
+  async openMapWithOptions({ regionCode, city, category, query, openOnly, mode, presetId, needs } = {}) {
     this.userDismissedHome = true;
     const homeEl = document.getElementById('home');
     if (homeEl) homeEl.hidden = true;
@@ -2762,6 +3030,9 @@ export class YskFoodApp {
     } else {
       this.applyPresetSettings('');
     }
+    // 홈에서 단체석 같은 빠른 조건을 고르면 저장해 둔 조건 대신 그것만 쓴다
+    if (needs?.length) this.criteriaRestored = true;
+    else this.restoreGroupCriteria();
     // 홈 빠른 조건(예: 단체석)은 이전 선택과 겹치지 않게 초기화 후 설정 칩도 함께 켠다
     ['groupSeatRequired', 'busParkingRequired', 'reservationRequired', 'parkingRequired', 'lunchboxRequired'].forEach(k => {
       this.state.groupCriteria[k] = false;
@@ -2787,16 +3058,6 @@ export class YskFoodApp {
     if (loadRes?.stale) return;
     this.applyFilters(true);
 
-    const urlRes = buildPublicShareUrl({
-      region: this.state.regionCode,
-      mode: this.state.mode,
-      q: this.state.query,
-      category: this.state.category,
-      open: this.state.openOnly
-    });
-    if (urlRes.valid) {
-      history.pushState({ yskView: 'map' }, '', urlRes.url);
-    }
     this.mapController.relayout();
   }
 
@@ -2973,6 +3234,7 @@ export class YskFoodApp {
     document.querySelectorAll('.mode-tab[data-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.state.mode = btn.dataset.mode;
+        this.restoreGroupCriteria();
         if (this.state.presetId && EVENT_PRESETS[this.state.presetId]?.mode !== this.state.mode) {
           this.applyPresetSettings('');
         }
@@ -3088,7 +3350,6 @@ export class YskFoodApp {
     bindCriteriaInput('gc-lunchbox', 'lunchboxRequired', true);
 
     // 식사 시간(아침·점심·저녁)과 필요 조건(단체석·주차·포장·예약)은 누르는 버튼으로 고른다
-    const MEAL_TIMES = { breakfast: ['07:00', '09:00'], lunch: ['11:30', '13:30'], dinner: ['17:30', '19:30'] };
     const todayText = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -3297,6 +3558,18 @@ export class YskFoodApp {
 
     // 뒤로·앞으로 가기(popstate) 시 새 이력을 추가하지 않고 동일 라우터로 상태 복원(Section 9, AC36)
     window.addEventListener('popstate', () => {
+      if (this.ignoreNextPop) {
+        this.ignoreNextPop = false;
+        this.syncUrlFromState();
+        return;
+      }
+      // 창이 열려 있으면 뒤로가기는 창만 닫는다 (지도·목록 조건은 그대로)
+      if (this.modalHistoryActive) {
+        this.modalHistoryActive = false;
+        this.closeModal({ keepHistory: true });
+        this.syncUrlFromState();
+        return;
+      }
       this.applyRouteFromLocation({ isInitialLoad: false, fromPopstate: true });
     });
   }
@@ -3547,10 +3820,19 @@ export class YskFoodApp {
     }
   }
 
+  /** 창이 열려 있으면 알림이 아래쪽 버튼을 가리지 않게 버튼 줄 위에 띄운다 */
+  positionToast() {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    const foot = document.querySelector('#ysk-active-modal .ysk-modal-foot');
+    toast.style.bottom = foot ? `${Math.round(window.innerHeight - foot.getBoundingClientRect().top + 12)}px` : '';
+  }
+
   showToast(message) {
     const toast = document.getElementById('toast');
     if (!toast) return;
     toast.textContent = message;
+    this.positionToast();
     toast.classList.add('show');
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);

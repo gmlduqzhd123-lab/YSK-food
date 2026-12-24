@@ -18,7 +18,7 @@ let confirmationSequenceCounter = 1;
 export function createNewPersonalEvent({
   title = '2026 현장체험학습 단체식사 계획',
   eventType = 'field_trip',
-  startDate = '2026-10-23',
+  startDate = null,
   dayCount = 1,
   studentCount = 80,
   staffCount = 6,
@@ -26,15 +26,17 @@ export function createNewPersonalEvent({
   studentBudgetKRW = 10000,
   staffBudgetKRW = 12000,
   busCount = 2,
+  mealTime = null, // { startTime, endTime } 하루 행사에서 고른 식사 시간
   idFactory = generatePersonalId
 } = {}) {
+  const firstDate = startDate || getKoreaDateTimeParts(new Date())?.dateStr;
   const eventId = idFactory('evt');
   const nowIso = new Date().toISOString();
   const preset = EVENT_PRESETS[eventType] || EVENT_PRESETS.field_trip;
 
   const dates = [];
   for (let i = 0; i < Math.max(1, Number(dayCount || 1)); i++) {
-    dates.push(addDaysToKoreaDateStr(startDate, i));
+    dates.push(addDaysToKoreaDateStr(firstDate, i));
   }
 
   const studentGroupId = idFactory('grp');
@@ -74,7 +76,9 @@ export function createNewPersonalEvent({
         { slot: 'lunch', label: '중식', start: '12:00', end: '13:10' },
         { slot: 'dinner', label: '석식', start: '18:00', end: '19:10' }
       ]
-    : [{ slot: 'lunch', label: '중식', start: '12:00', end: '13:10' }];
+    : [mealTime?.startTime && mealTime?.endTime
+        ? { ...mealSlotForTime(mealTime.startTime), start: mealTime.startTime, end: mealTime.endTime }
+        : { slot: 'lunch', label: '중식', start: '12:00', end: '13:10' }];
 
   for (const d of dates) {
     for (const s of slots) {
@@ -110,12 +114,76 @@ export function createNewPersonalEvent({
   };
 }
 
+/** 시작 시각으로 끼니 구분 (10시 전 조식, 15시 전 중식, 그 뒤 석식) */
+export function mealSlotForTime(startTime) {
+  const hour = Number(String(startTime || '12').slice(0, 2));
+  if (hour < 10) return { slot: 'breakfast', label: '조식' };
+  if (hour < 15) return { slot: 'lunch', label: '중식' };
+  return { slot: 'dinner', label: '석식' };
+}
+
+/**
+ * 행사 창에서 끼니의 날짜·시간·인원·버스 대수를 고친다. 원본은 그대로 두고 고친 행사를 돌려준다.
+ * - 주문 수량이 고치기 전 인원과 같으면 새 인원으로 함께 바꾼다 (따로 정한 수량은 그대로 둔다)
+ * - 예약 확인 이력은 지우지 않는다. 조건이 달라지면 상태 판정이 '재확인 필요'로 바꾼다
+ */
+export function updateMealPlanBasics(personalEvent, mealPlanId, { date, startTime, endTime, counts = {}, busCount } = {}) {
+  const event = structuredClone(personalEvent);
+  const mp = (event.mealPlans || []).find(m => m.id === mealPlanId);
+  if (!mp) return { valid: false, message: '끼니를 찾지 못했습니다.', event: personalEvent };
+
+  const windowRes = buildPlannedMealWindow({ date, startTime, endTime, endNextDay: false });
+  if (!windowRes.valid) return { valid: false, message: windowRes.message, event: personalEvent };
+
+  const parseCount = v => (v === '' || v === null || v === undefined ? 0 : Number(v));
+  const nextCounts = new Map();
+  for (const d of mp.diners || []) {
+    const n = d.groupId in counts ? parseCount(counts[d.groupId]) : Number(d.count || 0);
+    if (!Number.isInteger(n) || n < 0) return { valid: false, message: `${d.label} 인원은 0 이상의 정수로 적어 주세요.`, event: personalEvent };
+    nextCounts.set(d.groupId, n);
+  }
+  const buses = busCount === '' || busCount === null || busCount === undefined ? null : Number(busCount);
+  if (buses !== null && (!Number.isInteger(buses) || buses < 0)) return { valid: false, message: '버스 대수는 0 이상의 정수로 적어 주세요.', event: personalEvent };
+
+  for (const cand of mp.candidateRecords || []) {
+    let changed = false;
+    for (const line of cand.orderDraft?.orderLines || []) {
+      const diner = (mp.diners || []).find(d => d.groupId === line.targetGroupId);
+      if (diner && Number(line.quantity) === Number(diner.count || 0) && nextCounts.get(diner.groupId) !== Number(line.quantity)) {
+        line.quantity = nextCounts.get(diner.groupId);
+        changed = true;
+      }
+    }
+    if (changed) cand.orderDraft.updatedAt = new Date().toISOString();
+  }
+  for (const d of mp.diners || []) d.count = nextCounts.get(d.groupId);
+
+  // 끼니가 하나뿐인 행사는 행사 전체 인원도 함께 맞춘다. 여러 끼니면 이 끼니만 따로 고친 것으로 표시한다
+  if (event.mealPlans.length === 1) {
+    for (const g of event.attendeeGroups || []) if (nextCounts.has(g.id)) g.count = nextCounts.get(g.id);
+  } else {
+    mp.customAdjustedDiners = true;
+  }
+
+  const slot = mealSlotForTime(startTime);
+  mp.date = date;
+  mp.mealSlot = slot.slot;
+  mp.label = `${date} ${slot.label}`;
+  mp.plannedStart = windowRes.plannedStart;
+  mp.plannedEnd = windowRes.plannedEnd;
+  mp.endNextDay = false;
+  mp.busCount = buses;
+  mp.revision = Number(mp.revision || 1) + 1;
+  event.dates = [...new Set(event.mealPlans.map(m => m.date))].sort();
+  return { valid: true, message: '', event };
+}
+
 /**
  * 행사 내 개별 끼니(MealPlan) 생성
  */
 export function createMealPlanForEvent({
   eventId,
-  date = '2026-10-23',
+  date = getKoreaDateTimeParts(new Date())?.dateStr,
   mealSlot = 'lunch',
   label = '중식',
   startTime = '12:00',
@@ -197,7 +265,9 @@ export function addCandidateToMealPlan(mealPlan, restaurant, options = {}) {
   const snapshot = createRestaurantSnapshot(restaurant, candidateId, datasetVersion, sources);
 
   // 해당 후보 식당 고유의 기본 주문 작성안(orderDraft) 생성 (다른 후보의 메뉴나 단가를 복사하지 않음 - AC60)
-  const firstMenu = (restaurant.menus || [])[0] || null;
+  // 1인 가격이 있는 메뉴를 먼저 쓴다 (여럿이 나눠 먹는 세트 가격에 인원을 곱하지 않게)
+  const menus = restaurant.menus || [];
+  const firstMenu = menus.find(m => m.priceBasis === 'per_person' && Number.isFinite(m.priceKRW)) || menus[0] || null;
   const orderLines = (mealPlan.diners || []).map(d => ({
     id: idFactory('line'),
     targetGroupId: d.groupId,
@@ -205,7 +275,7 @@ export function addCandidateToMealPlan(mealPlan, restaurant, options = {}) {
     menuName: firstMenu ? firstMenu.name : (restaurant.menu || '기본 식사 메뉴'),
     unit: '1인분',
     quantity: Number(d.count || 0),
-    unitPriceKRW: firstMenu && firstMenu.priceKRW !== null ? firstMenu.priceKRW : null
+    unitPriceKRW: firstMenu && firstMenu.priceKRW !== null && firstMenu.priceBasis !== 'per_set' ? firstMenu.priceKRW : null
   }));
 
   const candidateRecord = {

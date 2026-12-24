@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://gmlduqzhd123-lab.github.io/YSK-food/og-image.jpg?v=2026120501">
     <meta name="description" content="전국 87개 지역 맛집 탐색부터 학교 현장체험학습·선수단 단체식사 계획까지 한눈에 준비하세요.">
-    <meta name="theme-color" content="#ff5722">
+    <meta name="theme-color" content="#cf3f10">
     <meta property="og:title" content="전국 맛집 지도 — 학교·선수단 단체식사 지원">
     <meta property="og:description" content="전국 87개 지역 맛집 탐색부터 학교 현장체험학습·선수단 단체식사 계획까지 한눈에 준비하세요.">
     <meta property="og:type" content="website">
@@ -358,7 +358,7 @@
             var mo = new MutationObserver(refresh);
             mo.observe(bar, { attributes: true, subtree: true, attributeFilter: ['class'] });
             mo.observe(document.getElementById('group-criteria-bar'), { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
-            ['gc-students', 'gc-budget'].forEach(function (id) { document.getElementById(id).addEventListener('input', refresh); });
+            ['gc-students', 'gc-budget'].forEach(function (id) { var el = document.getElementById(id); el.addEventListener('input', refresh); el.addEventListener('ysk-sync', refresh); });
             document.getElementById('gc-reset-btn').addEventListener('click', function () { setTimeout(refresh, 0); });
             mo.observe(filters, { attributes: true, childList: true, subtree: true, attributeFilter: ['class'] });
             regionSelect.addEventListener('change', refresh);

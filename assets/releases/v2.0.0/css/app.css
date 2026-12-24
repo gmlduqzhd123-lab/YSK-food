@@ -56,7 +56,7 @@ textarea:focus-visible {
   padding: 4px 12px;
   border: none;
   border-radius: 999px;
-  background: #ff5722;
+  background: #cf3f10;
   color: #fff;
   font-weight: 700;
   font-size: 12px;
@@ -100,7 +100,7 @@ textarea:focus-visible {
 
 /* 상단 헤더 */
 header {
-  background-color: #ff5722;
+  background-color: #cf3f10;
   color: white;
   padding: 8px 16px;
   display: flex;
@@ -133,8 +133,8 @@ header .head-install button {
   font: inherit;
   cursor: pointer;
   text-decoration: none;
-  background: rgba(255,255,255,0.2);
-  border: 1px solid rgba(255,255,255,0.55);
+  background: rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.6);
   border-radius: 999px;
   padding: 5px 11px;
   font-size: 0.8rem;
@@ -148,7 +148,7 @@ header .head-install button {
 header .head-action-btn:hover,
 header .head-qr:hover,
 header .head-install button:hover {
-  background: rgba(255,255,255,0.32);
+  background: rgba(0,0,0,0.24);
 }
 header .head-action-btn.active {
   background: #ffffff;
@@ -186,9 +186,9 @@ header .head-action-btn.active {
   transition: all 0.15s;
 }
 .mode-tab.active {
-  background: #ea580c;
+  background: #b93a0c;
   color: #ffffff;
-  border-color: #ea580c;
+  border-color: #b93a0c;
 }
 .mode-Selectors {
   display: flex;
@@ -306,8 +306,8 @@ header .head-action-btn.active {
   cursor: pointer;
 }
 .gc-chip[aria-pressed="true"] {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: #b93a0c;
+  border-color: #b93a0c;
   color: #fff;
 }
 .gc-hint {
@@ -373,7 +373,7 @@ header .head-action-btn.active {
   outline: none;
 }
 .search-box input[type="search"]:focus {
-  border-color: #ff5722;
+  border-color: #cf3f10;
   background: white;
 }
 
@@ -417,9 +417,9 @@ header .head-action-btn.active {
   transition: all 0.18s;
 }
 .filter-btn.active {
-  background-color: #ff5722;
+  background-color: #cf3f10;
   color: white;
-  border-color: #ff5722;
+  border-color: #cf3f10;
   font-weight: 700;
 }
 .filter-btn.category.active {
@@ -572,7 +572,7 @@ main {
   padding: 10px 22px;
   border: none;
   border-radius: 999px;
-  background: #ff5722;
+  background: #cf3f10;
   color: white;
   font-size: 14px;
   font-weight: 700;
@@ -624,7 +624,7 @@ main {
   cursor: pointer;
 }
 .view-switch button[aria-pressed="true"] {
-  background: #ff5722;
+  background: #cf3f10;
   color: white;
 }
 
@@ -1118,7 +1118,7 @@ main {
   background: #f8fafc;
 }
 .candidate-card.selected {
-  border-color: #ea580c;
+  border-color: #b93a0c;
   background: #fff7ed;
 }
 
@@ -1161,7 +1161,7 @@ main {
   height: 26px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: #ff5722;
+  background: #cf3f10;
   display: grid;
   place-items: center;
 }
@@ -1314,7 +1314,7 @@ main {
   padding: 10px 14px;
   border: none;
   border-radius: 10px;
-  background: #ff5722;
+  background: #cf3f10;
   color: white;
   font-size: 14px;
   font-weight: 700;
@@ -1409,7 +1409,7 @@ main {
   padding: 14px;
   border: none;
   border-radius: 14px;
-  background: #ff5722;
+  background: #cf3f10;
   color: white;
   font-size: 16px;
   font-weight: 800;
@@ -1623,9 +1623,9 @@ html.op-mode #open-op-tool-btn {
     font-size: 14px;
   }
   html.menu-open header .head-action-btn.active {
-    background: #ea580c;
+    background: #b93a0c;
     color: #fff;
-    border-color: #ea580c;
+    border-color: #b93a0c;
   }
   html.can-install header .head-install {
     display: flex;
@@ -1689,8 +1689,8 @@ html.op-mode #open-op-tool-btn {
   }
   html.setup-open .setup-toggle,
   html.filters-open .filter-toggle {
-    background: #ea580c;
-    border-color: #ea580c;
+    background: #b93a0c;
+    border-color: #b93a0c;
     color: #fff;
   }
   /* 세부 지역 선택창은 필터를 펼쳤을 때만 */
@@ -1777,7 +1777,7 @@ html.op-mode #open-op-tool-btn {
     min-height: 48px;
     border: none;
     border-radius: 12px;
-    background: #ea580c;
+    background: #b93a0c;
     color: #fff;
     font-size: 16px;
     font-weight: 800;
@@ -2020,7 +2020,7 @@ html.op-mode #open-op-tool-btn {
 }
 .home-chip:hover,
 .home-chip:focus-visible {
-  border-color: #ff5722;
+  border-color: #cf3f10;
   outline: none;
 }
 .home-chip.home-live i {
@@ -2047,7 +2047,7 @@ html.op-mode #open-op-tool-btn {
 }
 .home-bm:hover,
 .home-bm:focus-visible {
-  border-color: #ff5722;
+  border-color: #cf3f10;
   outline: none;
 }
 .home-bm .ic {
@@ -2073,7 +2073,7 @@ html.op-mode #open-op-tool-btn {
 }
 .home-bm .go {
   margin-left: auto;
-  color: #cbd5e1;
+  color: #64748b;
   font-size: 22px;
 }
 .home-bars {
@@ -2421,7 +2421,7 @@ html.op-mode #open-op-tool-btn {
   margin-bottom: 4px;
 }
 .menu-price {
-  color: #ea580c;
+  color: #c2410c;
   font-weight: 700;
   font-size: 13px;
   flex-shrink: 0;
@@ -2466,8 +2466,8 @@ html.op-mode #open-op-tool-btn {
   transition: all 0.14s;
 }
 .subregion-chip:hover {
-  border-color: #ff5722;
-  color: #ea580c;
+  border-color: #cf3f10;
+  color: #c2410c;
 }
 .subregion-chip.active {
   background: #0f172a;
@@ -2488,7 +2488,7 @@ html.op-mode #open-op-tool-btn {
   border: 1px solid #ea580c;
   border-radius: 999px;
   background: #ffffff;
-  color: #ea580c;
+  color: #c2410c;
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -2633,7 +2633,7 @@ html.op-mode #open-op-tool-btn {
 }
 .active-filter-chip .chip-x {
   font-weight: 900;
-  color: #ea580c;
+  color: #c2410c;
 }
 .active-filter-clear {
   flex-shrink: 0;
@@ -2691,7 +2691,7 @@ html.op-mode #open-op-tool-btn {
   max-width: 180px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.12);
   font-size: 12.5px;
   font-weight: 600;
   flex-shrink: 0;
@@ -2740,7 +2740,7 @@ html.op-mode #open-op-tool-btn {
   padding: 6px 14px;
   border: none;
   border-radius: 10px;
-  background: #ff5722;
+  background: #cf3f10;
   color: #ffffff;
   font-size: 13px;
   font-weight: 800;
@@ -2748,7 +2748,7 @@ html.op-mode #open-op-tool-btn {
   white-space: nowrap;
 }
 .tray-open-btn:hover {
-  background: #ea580c;
+  background: #b93a0c;
 }
 body.has-compare-tray .place-list {
   padding-bottom: 76px;
@@ -2934,7 +2934,7 @@ body.has-compare-tray .toast {
   html.desk-compact header .mode-tab {
     min-height: 34px;
     padding: 5px 12px;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.12);
     border-color: rgba(255, 255, 255, 0.55);
     color: #ffffff;
   }
@@ -3247,4 +3247,154 @@ body.has-compare-tray .toast {
     overflow-x: auto;
     scrollbar-width: none;
   }
+}
+
+/* 입력 양식 (제보 창·행사 고치기): 이름 위, 칸 아래로 한 줄씩 */
+.form-row,
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+.form-row label,
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+.form-row input:not([type="checkbox"]),
+.form-row select,
+.form-row textarea,
+.form-grid input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.form-row textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.form-row.check label {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+}
+.form-grid .link {
+  align-self: end;
+  min-height: 42px;
+}
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+.report-visit {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+.report-visit > summary,
+.meal-edit > summary {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+.report-visit[open] > summary,
+.meal-edit[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* 내 행사 창 */
+.event-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.meal-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.meal-facts {
+  margin: 4px 0;
+  color: #334155;
+}
+.meal-edit {
+  margin: 8px 0;
+}
+.meal-plan-card .place-links {
+  margin: 0;
+  padding: 0;
+}
+
+/* 휴대폰 지도 말풍선 (이름·가격·영업 여부) */
+.wrap.is-compact {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 240px;
+  margin-left: 0;
+  transform: translateX(-50%);
+}
+.wrap.is-compact .compact-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 4px 10px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wrap.is-compact strong {
+  overflow: hidden;
+  font-size: 14px;
+  color: #0f172a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wrap.is-compact .compact-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+}
+.wrap.is-compact .close {
+  position: static;
+  flex: 0 0 36px;
+  height: 36px;
+}
+
+/* 주황 머리줄의 메뉴 버튼: 흰 글자가 잘 보이게 바탕을 어둡게 */
+html:not(.menu-open) header .head-menu-btn {
+  background: rgba(0, 0, 0, 0.12);
 }

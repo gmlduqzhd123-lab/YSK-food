@@ -458,7 +458,7 @@ export function evaluateMealPlanCost(mealPlan) {
     providerType: 'restaurant',
     costTreatment: 'separate',
     displayLabel: budgetRes.isTotalConfirmed
-      ? `확정 소계 ${budgetRes.totalConfirmedKRW.toLocaleString()}원`
+      ? `예상 식비 ${budgetRes.totalConfirmedKRW.toLocaleString()}원`
       : `확인된 소계 ${(budgetRes.confirmedSubtotalKRW ?? 0).toLocaleString()}원 (미확인 ${budgetRes.unconfirmedItems.length}건 · 총액 미확정)`,
     separateCostKRW: budgetRes.confirmedSubtotalKRW,
     totalConfirmedKRW: budgetRes.totalConfirmedKRW,
